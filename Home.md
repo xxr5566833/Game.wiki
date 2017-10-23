@@ -49,17 +49,17 @@
 
 
 
-### 1. ProjectFactory（个人感觉这是一个单例对象）
+### 1. ProjectGenerator（个人感觉这是一个单例对象）
 
 #### properties:
 
-##### 1. Project projects[3]
+##### 1. Project projects_[3]
 
 保存了上次产生的三个任务的信息，一开始是null，一旦调用一次createProject后更新，所以ProjectFactory不仅可以产生任务还会负责监管任务，就好比自己有一个外包项目，自己需要监视外包公司是否及时完成
 
 #### functions:
 
-##### 1. createProject(Company company)
+##### 1. void createProject(Company company)
 
 首先遍历自己的project数组，对于每一个project，如果是null，就需要产生，如果project数组中都是未被接受过的，那么就不更新。
 
@@ -68,15 +68,15 @@
 根据公司能力评价，产生适合它的高/中/低三档任务（这里评价公司状况的标准，以及如何根据这个标准产生任务还需要商量，昨天讨论是用这个公司每天能贡献的项目点数来表示），并存到自己的属性中。
 
 
-##### 2. observeProject()
+##### 2. void observeProject()
 
 每隔一段时间遍历每一个任务，如果这个任务的状态是已接受但未完成，那么就看当前日期并判断是否已经逾期，如果逾期，那么会调用惩罚这个项目对应公司的方法，并把这个任务状态设置为被接受却失败了
 
-##### 3. stopProject(Project project)
+##### 3. void stopProject(Project project)
 
 通知公司停止对这个项目的开发,降低对这个公司的能力的评价（这里具体逻辑还需细想）
 
-##### 4. rewardProject(Project project)
+##### 4. void rewardProject(Project project)
 
 根据这个project返回这个任务的报酬，同时设置这个project对应的标志位为被接受且已完成，同时会增加这个这个project对应公司的评价
 
@@ -91,9 +91,9 @@
 
 以下都是整数。
 
-UI的优劣程度(number require.ui)，   
-功能的优劣程度(number require.func),   
-BUG的数量(number require.bugnum).
+UI的优劣程度(number require_.ui)，   
+功能的优劣程度(number require_.func),   
+BUG的数量(number require_.bugnum).
 
 
 ##### 2. 目前达到的三个标准(object current_)：
@@ -101,9 +101,9 @@ BUG的数量(number require.bugnum).
 以下都是整数。
 
 
-目前UI的优劣程度(number current.ui)，   
-目前功能的优劣程度(number current.func),   
-目前BUG的数量(number current.bugnum).
+目前UI的优劣程度(number current_.ui)，   
+目前功能的优劣程度(number current_.func),   
+目前BUG的数量(number current_.bugnum).
 
 ##### 3. 状态位(number state_)
 
@@ -135,11 +135,11 @@ BUG的数量(number require.bugnum).
 
 效果：attribute对应的属性增加相应的数值，而且判断该项目是否已经达到标准，达到则调用finish
 
-##### 2. boolean isFinish()
+##### 2. boolean isFinished()
 
 根据当前的三个属性的值和目标值判断是否已经完成
 
-
+##### 3. TODO: finish 函数
 
 ### 3. Company
 
@@ -208,15 +208,15 @@ BUG的数量(number require.bugnum).
 
 ##### 1. 资金的增减方法
 
-增和减方法的参数不仅有增减的数量还有相应的种类参数，表示这次收入/支出是那一类，所以可能需要提前定义相应的枚举变量
+增和减方法的参数不仅有增减的数量还有相应的种类参数，表示这次收入/支出是那一类，所以可能需要提前定义相应的枚举变量 
 
-##### 1. void getGold(number num)
+##### 1. void profit(number num)
 
-gold+=num
+gold_+=num
 
-##### 2. void spendGold(number num )
+##### 2. void expend(number num )
 
-gold-=num
+gold_-=num
 （这里需要考虑很多）
 
 ##### 3. number getGold()
@@ -252,7 +252,7 @@ return gold
 
 ##### 5. 是否在工作状态 boolean flag
 
-##### 6. 要做的project 
+##### 6. 要做的 Project project 
 
 
 
@@ -305,21 +305,21 @@ return gold
 
 #### properties:
 
-##### 1. 描述一个人能力的6个属性(object ability):
+##### 1. 描述一个人能力的6个属性(object ability_):
 
 都是整数：
 
-编程能力 ability.coding
+编程能力 ability_.coding
 
-管理能力 ability.management
+管理能力 ability_.management
 
-架构能力 ability.structure
+架构能力 ability_.structure
 
-测试能力 ability.test
+测试能力 ability_.test
 
-艺术能力 ability.art
+艺术能力 ability_.art
 
-创新能力 ability.creativity
+创新能力 ability_.creativity
 
 （具体拿什么属性表示一个人的能力还有待商榷）
 
@@ -335,9 +335,11 @@ return gold
 
 ##### 4. 所属公司 company_
 
-这个人所属的公司
+引用，这个人所属的公司
 
 ##### 5. 正在做的任务 project_
+
+引用
 
 #### Functions:
 
@@ -400,7 +402,7 @@ time_+=1
 return time_
 
 ##### 3. update()
-
+```
 count_+=1;
 
 if(count_ >= speedPerday)
@@ -408,7 +410,7 @@ if(count_ >= speedPerday)
 	updateDate()
 	
 	count_=0
-
+```
 ##### 4. string getDate()
 
 return 以某种格式的日期，供UI使用
