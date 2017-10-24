@@ -53,19 +53,19 @@
 
 #### properties:
 
-##### 1. Project projects_[3]
+##### 1. Project projects_[N]
 
-保存了上次产生的三个任务的信息，一开始是null，一旦调用一次createProject后更新，所以ProjectFactory不仅可以产生任务还会负责监管任务，就好比自己有一个外包项目，自己需要监视外包公司是否及时完成
+保存了上次产生的 `N` 个任务的信息，一开始是 `null`，一旦调用一次 `createProject` 后更新，所以 `ProjectGenerator` 不仅可以产生任务还会负责监管任务，就好比自己有一个外包项目，自己需要监视外包公司是否及时完成
 
 #### functions:
 
 ##### 1. void createProject(Company company)
 
-首先遍历自己的project数组，对于每一个project，如果是null，就需要产生，如果project数组中都是未被接受过的，那么就不更新。
+首先遍历自己的 `projects_` 数组，对于每一个 `project` ，如果是 `null` ，就需要产生，如果 `projects_` 数组中都是未被接受过的，那么就不更新。
 
-如果有个project是已被接受且未完成，那么不会更新。如果有project是已被接受且成功或者失败了，那么都会产生新的三个任务
+如果有个 `project` 是已被接受且未完成，那么不会更新。如果有 `project` 是已被接受且成功或者失败了，那么都会产生新的三个任务。
 
-根据公司能力评价，产生适合它的高/中/低三档任务（这里评价公司状况的标准，以及如何根据这个标准产生任务还需要商量，昨天讨论是用这个公司每天能贡献的项目点数来表示），并存到自己的属性中。
+根据公司能力评价，产生适合它的高/中/低三档任务（高、中、低都是相对于公司的**"能力"**而言的。这里评价公司状况的标准，以及如何根据这个标准产生任务还需要商量，昨天讨论是用这个公司每天能贡献的项目点数来表示），并存到自己的属性中。
 
 
 ##### 2. void observeProject()
@@ -78,10 +78,7 @@
 
 ##### 4. void rewardProject(Project project)
 
-根据这个project返回这个任务的报酬，同时设置这个project对应的标志位为被接受且已完成，同时会增加这个这个project对应公司的评价
-
-
-
+根据这个 `project` 返回这个任务的报酬，同时设置这个 `project` 对应的标志位为被接受且已完成，同时会增加这个这个 `project` 对应公司的评价
 
 ### 2. Project
 
@@ -91,9 +88,9 @@
 
 以下都是整数。
 
-UI的优劣程度(number require_.ui)，   
-功能的优劣程度(number require_.func),   
-BUG的数量(number require_.bugnum).
+UI的优劣程度(`number require_.ui`)，   
+功能的优劣程度(`number require_.func`),   
+BUG的数量(`number require_.bugnum`).
 
 
 ##### 2. 目前达到的三个标准(object current_)：
@@ -101,9 +98,9 @@ BUG的数量(number require_.bugnum).
 以下都是整数。
 
 
-目前UI的优劣程度(number current_.ui)，   
-目前功能的优劣程度(number current_.func),   
-目前BUG的数量(number current_.bugnum).
+目前UI的优劣程度(`number current_.ui`)，   
+目前功能的优劣程度(`number current_.func`),   
+目前BUG的数量(`number current_.bugnum`).
 
 ##### 3. 状态位(number state_)
 
@@ -131,7 +128,7 @@ BUG的数量(number require_.bugnum).
 
 ##### 1. void augment(string attribute, number increment)
 
-输入要求：attribute 属于{ui,func,bugnum}之一，表示要增加的属性的类型；increment >=0 表示增加的数值
+输入要求：attribute 属于{`"ui"`,`"func"`,`"bugnum"`}之一，表示要增加的属性的类型；increment >=0 表示增加的数值
 
 效果：attribute对应的属性增加相应的数值，而且判断该项目是否已经达到标准，达到则调用finish
 
@@ -149,14 +146,17 @@ BUG的数量(number require_.bugnum).
 
 自己的会计部门，负责资金的管理和记录
 
-##### 2. PersonControl personcontrol_
+##### 2. PersonControl personControl_
 
 自己的人事部门，负责人员的雇佣，解雇，培养，工作
 
-##### 3. Project project_[]
+##### 3. PersonGenerator personGenerator_
+
+##### 4. Project projects_[]
 
 当前待完成的project，当一个project完成或者逾期后，会设置其为null
 2当从任务产生类那里接受一个project后，会设置其为对应任务
+(考虑标志完成而不是设置为 `null` ？信息之后可能会用到)
 
 ##### 4.
 
@@ -164,25 +164,25 @@ BUG的数量(number require_.bugnum).
 #### functions:
 
 ##### 1. receiveProject(Project project)
-1. 设置自己的project属性为这个project
-2. 调用personcontrol_的work方法开始工作
+1. 使 `projects_` 包含 `project`
+2. 调用 `personControl_` 的 `work` 方法开始工作
 
 ##### 2. submit(Project project)
 
-提交任务，调用projectFactory的reward方法获得报酬，并交给会计类来处理，
+提交任务，调用 `projectGenerator` 的reward方法获得报酬，并交给会计类来处理，
 
 ##### 3. stop(Project project)
 
-通知personcontrol停止工作，
+通知 `personControl_`停止工作，
 
 ##### 4. hire(Person person)
 
-调用Personcontrol的hire，如果返回false，那么雇佣失败，返回false
-如果雇佣成功，那么调用PersonFactory的remove方法
+调用 `personControl_` 的hire，如果返回 `false` ，那么雇佣失败，返回 `false`
+如果雇佣成功，那么调用PersonGenerator 的remove方法
 
 ##### 5. fire(Person person)
 
-调用personcontrol的fire，并调用PersonFactory的add方法（这里有些问题，按理来说不能在公司中调用PersonFactory的方法）
+调用 `personControl` 的 `fire`，并调用 `PersonGenerator` 的 `add` 方法（这里有些问题，按理来说不能在公司中调用 `PersonGenerator` 的方法）
 
 
 
@@ -296,10 +296,9 @@ return gold
 
 调用公司的submit提交任务
 
-##### 7. update()
+##### 7. renew()
 
 如果当前处于工作状态，那么调用自己的commit()
-
 
 ### 6. Person
 
@@ -351,6 +350,8 @@ return gold
 
 而且要根据project当前已经达到的点数来确定自己的贡献值，对于已经达到目标的属性不需要增加了
 
+(如何输出出去？)
+
 ##### 2. commit()
 
 先通过this.getCommit() 获得自己可以做的贡献点数
@@ -359,7 +360,7 @@ return gold
 
 ##### 3. work(Project project)
 
-表示要开始工作了，设置当前project，设置自己的工作状态
+表示要开始工作了，设置当前 `project_`，设置自己的工作状态
 
 ##### 3. setState(state)
 
@@ -368,7 +369,7 @@ return gold
 ##### 4. stop()
 
 1. 设置自己的状态为闲着
-2. 设置自己的project为null
+2. 设置自己的 `project` 为 `null`
 
 
 ### 7. Date
@@ -419,7 +420,7 @@ return 以某种格式的日期，供UI使用
 
 
 
-### 8. PersonFactory
+### 8. PersonGenerator
 
 人才市场吧算是
 
