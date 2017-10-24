@@ -136,7 +136,6 @@ BUG的数量(`number require_.bugnum`).
 
 根据当前的三个属性的值和目标值判断是否已经完成
 
-##### 3. TODO: finish 函数
 
 ### 3. Company
 
@@ -416,7 +415,7 @@ if(count_ >= speedPerday)
 
 return 以某种格式的日期，供UI使用
 
-
+##### 5. TODO: 日程调用，统领所有每帧运行的函数
 
 
 
