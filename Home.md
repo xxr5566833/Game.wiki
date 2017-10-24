@@ -47,14 +47,21 @@
 		
 到现在我们其实就粗略的实现了对UI和游戏内部两大逻辑的分析，但是之前也说了上面分析的思路是按照：从需要实现的初始场景的左上角到右下角扫描一遍，分析出所有需要的UI和对应游戏内部逻辑。所以我们还没有细致的考虑很多功能的具体代码实现和各个类之间的依赖关系，还没有考虑类之间的耦合性问题。所以下面的思路着重从这些方面来描述设计。
 
+<<<<<<< HEAD
 ##接下来是目前想清楚的api文档
 
 ### 1. ProjectGenerator
+=======
+
+
+### 1. ProjectGenerator（个人感觉这是一个单例对象）
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 #### properties:
 
 ##### 1. Project projects_[N]
 
+<<<<<<< HEAD
 保存了上次产生的 `N` 个任务的信息，一开始是 `null`，一旦调用一次 `createProject` 后更新，所以 `ProjectGenerator` 不仅可以产生任务还会负责监管任务，就好比自己有一个外包项目需要交给外包公司来做，那么自己需要监视外包公司是否及时完成
 
 #### functions:
@@ -101,13 +108,50 @@
 ##### 1. 需要达到的三个标准(object require_)：
 
 以下都是整数，同时最好是用个结构体放在一起操作。
+=======
+保存了上次产生的 `N` 个任务的信息，一开始是 `null`，一旦调用一次 `createProject` 后更新，所以 `ProjectGenerator` 不仅可以产生任务还会负责监管任务，就好比自己有一个外包项目，自己需要监视外包公司是否及时完成
+
+#### functions:
+
+##### 1. void createProject(Company company)
+
+首先遍历自己的 `projects_` 数组，对于每一个 `project` ，如果是 `null` ，就需要产生，如果 `projects_` 数组中都是未被接受过的，那么就不更新。
+
+如果有个 `project` 是已被接受且未完成，那么不会更新。如果有 `project` 是已被接受且成功或者失败了，那么都会产生新的三个任务。
+
+根据公司能力评价，产生适合它的高/中/低三档任务（高、中、低都是相对于公司的**"能力"**而言的。这里评价公司状况的标准，以及如何根据这个标准产生任务还需要商量，昨天讨论是用这个公司每天能贡献的项目点数来表示），并存到自己的属性中。
+
+
+##### 2. void observeProject()
+
+每隔一段时间遍历每一个任务，如果这个任务的状态是已接受但未完成，那么就看当前日期并判断是否已经逾期，如果逾期，那么会调用惩罚这个项目对应公司的方法，并把这个任务状态设置为被接受却失败了
+
+##### 3. void stopProject(Project project)
+
+通知公司停止对这个项目的开发,降低对这个公司的能力的评价（这里具体逻辑还需细想）
+
+##### 4. void rewardProject(Project project)
+
+根据这个 `project` 返回这个任务的报酬，同时设置这个 `project` 对应的标志位为被接受且已完成，同时会增加这个这个 `project` 对应公司的评价
+
+### 2. Project
+
+#### properties:
+
+##### 1. 需要达到的三个标准(object require_)：
+
+以下都是整数。
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 UI的优劣程度(`number require_.ui`)，   
 功能的优劣程度(`number require_.func`),   
 BUG的数量(`number require_.bugnum`).
 
+<<<<<<< HEAD
 （有没有更好的属性推荐？）
 
+=======
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 ##### 2. 目前达到的三个标准(object current_)：
 
@@ -118,6 +162,7 @@ BUG的数量(`number require_.bugnum`).
 目前功能的优劣程度(`number current_.func`),   
 目前BUG的数量(`number current_.bugnum`).
 
+<<<<<<< HEAD
 ##### 3. 状态位(eState state_)
 
 一个项目目前自己有这么几种状态：
@@ -132,6 +177,16 @@ BUG的数量(`number require_.bugnum`).
 ##### 4. 种类(string category_)
 
 供以后扩展，现在可以先不考虑具体逻辑
+=======
+##### 3. 状态位(number state_)
+
+一个项目目前自己有这么几种状态：①已产生但未被接受②被接受且尚未完成③被接受已经被完成④被接受却失败
+
+##### 4. 种类(string category_)
+
+属于哪一类
+（可能有的种类之后再确定）
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 ##### 5. 报酬(number reward_)
 
@@ -139,11 +194,16 @@ BUG的数量(`number require_.bugnum`).
 
 ##### 6. deadline(number deadline_)
 
+<<<<<<< HEAD
 这个项目最长几天需要完成
+=======
+这个项目最长几周完成
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 ##### 7. 所属公司(Company company_)
 
 这个项目被交给哪个公司完成
+<<<<<<< HEAD
 
 ##### 8. 接受时间(number receiveDay_)
 
@@ -153,19 +213,29 @@ BUG的数量(`number require_.bugnum`).
 
 记录下完成时在第几天，可以提供给评价公司成绩时使用，或者记录时使用
 
+=======
+（这里正在考虑要不要把公司作为一个全局单一对象，这样每个项目所属公司就是确定的，但是考虑到可扩展性，这里加了这个属性）
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 #### Functions:
 
 ##### 1. void augment(string attribute, number increment)
 
+<<<<<<< HEAD
 @require：attribute 属于{`"ui"`,`"func"`,`"bugnum"`}之一，表示要增加的属性的类型；increment >=0 表示增加的数值；
 
 attribute对应的属性增加相应的数值
+=======
+输入要求：attribute 属于{`"ui"`,`"func"`,`"bugnum"`}之一，表示要增加的属性的类型；increment >=0 表示增加的数值
+
+效果：attribute对应的属性增加相应的数值，而且判断该项目是否已经达到标准，达到则调用finish
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 ##### 2. boolean isFinished()
 
 根据当前的三个属性的值和目标值判断是否已经完成
 
+<<<<<<< HEAD
 ##### 3. boolean isOverdue()
 
 根据当前时间和项目被接受时间判断是否已经逾期
@@ -173,6 +243,8 @@ attribute对应的属性增加相应的数值
 ##### 4. 这里省去各种各样的set方法和get方法，方法的名字就遵循set/get+属性名，但注意方法名字没有后面的那一个`-`
 
 
+=======
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 ### 3. Company
 
@@ -186,16 +258,29 @@ attribute对应的属性增加相应的数值
 
 自己的人事部门，负责人员的雇佣，解雇，培养，工作
 
+<<<<<<< HEAD
 ##### 3. Project project_
 
 考虑到如果你在做一个项目，那么就不能做另一个项目，所以这里我把这个属性设置为一个
 
 多个项目以后有时间好好规划后再拓展
+=======
+##### 3. PersonGenerator personGenerator_
+
+##### 4. Project projects_[]
+
+当前待完成的project，当一个project完成或者逾期后，会设置其为null
+2当从任务产生类那里接受一个project后，会设置其为对应任务
+(考虑标志完成而不是设置为 `null` ？信息之后可能会用到)
+
+##### 4.
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 
 #### functions:
 
 ##### 1. receiveProject(Project project)
+<<<<<<< HEAD
 
 @require:project!=null && project.repOK()(这个project合法)
 
@@ -227,6 +312,27 @@ attribute对应的属性增加相应的数值
 ##### 6. boolean fire(Person person)
 
 调用 `personControl` 的 `fire`，这里可以增加相应的提示信息，
+=======
+1. 使 `projects_` 包含 `project`
+2. 调用 `personControl_` 的 `work` 方法开始工作
+
+##### 2. submit(Project project)
+
+提交任务，调用 `projectGenerator` 的reward方法获得报酬，并交给会计类来处理，
+
+##### 3. stop(Project project)
+
+通知 `personControl_`停止工作，
+
+##### 4. hire(Person person)
+
+调用 `personControl_` 的hire，如果返回 `false` ，那么雇佣失败，返回 `false`
+如果雇佣成功，那么调用PersonGenerator 的remove方法
+
+##### 5. fire(Person person)
+
+调用 `personControl` 的 `fire`，并调用 `PersonGenerator` 的 `add` 方法（这里有些问题，按理来说不能在公司中调用 `PersonGenerator` 的方法）
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 
 
@@ -238,6 +344,7 @@ attribute对应的属性增加相应的数值
 
 #### properties:
 
+<<<<<<< HEAD
 ##### 1. gold_
 
 表示当前的资金
@@ -270,6 +377,40 @@ gold_+=num;
 
 随时更新相应的label为当前的金钱
 
+=======
+##### 1. gold
+
+表示当前的资金
+
+##### 2. records
+
+表示资金流动记录（待考虑）
+
+##### 3. 
+
+#### functions:
+
+##### 1. 资金的增减方法
+
+增和减方法的参数不仅有增减的数量还有相应的种类参数，表示这次收入/支出是那一类，所以可能需要提前定义相应的枚举变量 
+
+##### 1. void profit(number num)
+
+gold_+=num
+
+##### 2. void expend(number num )
+
+gold_-=num
+（这里需要考虑很多）
+
+##### 3. number getGold()
+
+return gold
+
+##### 4. onload()
+
+在一开始要加上对发工资事件的响应，扣去相应的金钱
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 
 
@@ -292,6 +433,7 @@ gold_+=num;
 
 当前最多可以有多少员工
 
+<<<<<<< HEAD
 ##### 4. 所属公司（考虑到公司已经是个全局组件了，可以不要这个属性，但是考虑到之后的扩展，这里加上也行）
 
 ##### 5. boolean flag
@@ -299,6 +441,11 @@ gold_+=num;
 是否在工作状态,默认值为false，表示不在工作状态
 
 （这个状态主要用于update时的判断）
+=======
+##### 4. 所属公司
+
+##### 5. 是否在工作状态 boolean flag
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 ##### 6. 要做的 Project project 
 
@@ -308,6 +455,7 @@ gold_+=num;
 
 ##### 1. boolean hire(Person person)
 
+<<<<<<< HEAD
 @require：自己的列表中没这个person且这个person合法
 
 判断是不是人员已满：
@@ -359,6 +507,47 @@ gold_+=num;
 1. 如果当前状态`flag`为false，表示不工作，什么也不做（或许这里可以用于加上动画的控制）
 2. 如果当前状态`flag`为true，那么调用自己的`commit`方法；
 
+=======
+雇佣这个员工
+
+如果当前已满，那么返回false
+如果没满，那么增加这个员工并返回true
+
+##### 2. fire(Person person)
+
+从数组中去掉这个员工
+
+##### 3. work(Project project)
+
+开始做这个项目
+
+0. 设置自己的project
+1. 调用每个员工的work
+2. 设置自己的flag为true
+
+##### 4. stop()
+
+设置project为null
+
+调用每个人的stop
+
+##### 5. commit()
+
+调用每个人的commit方法
+
+结束后检查这个任务是不是已经完成，
+
+如果已经完成，那么执行submit，并stop这个project
+
+
+##### 6. submit()
+
+调用公司的submit提交任务
+
+##### 7. renew()
+
+如果当前处于工作状态，那么调用自己的commit()
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 ### 6. Person
 
@@ -462,8 +651,11 @@ time_+=1
 
 return time_
 
+<<<<<<< HEAD
 （经过测试，update的执行顺序是按照场景中的结点从上到下，从父到子依次执行的，所以我这里把Date组件放在最前面）
 
+=======
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 ##### 3. update()
 ```
 count_+=1;
@@ -492,8 +684,11 @@ return 以某种格式的日期，供UI使用
 
 可供选择的人员数组
 
+<<<<<<< HEAD
 （现在先固定可选人员，之后会增加不同档次的人才市场）
 
+=======
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 ##### 2. 
 
 
@@ -501,6 +696,7 @@ return 以某种格式的日期，供UI使用
 
 ##### 1. showPersons()
 
+<<<<<<< HEAD
 返回每个person的信息，供UI显示
 
 ##### 2. removePerson(Person person)
@@ -547,6 +743,17 @@ return 以某种格式的日期，供UI使用
 
 
 
+=======
+展示出可以选择的person
+
+##### 2. addPerson(Person person)
+
+某个被炒鱿鱼的会重新加入到人才市场
+
+##### 3. removePerson(Person person)
+
+这个人被雇佣走了就会把他从人才市场中删除
+>>>>>>> f802ebc656cc883ded2b5a776da5edf613bd84ce
 
 
 
