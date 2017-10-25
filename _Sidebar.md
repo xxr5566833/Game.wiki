@@ -1,0 +1,5 @@
+1. [思路历程记录](https://github.com/xxr5566833/Game/wiki/record)
+2. [任务分解](https://github.com/xxr5566833/Game/wiki/%E4%BB%BB%E5%8A%A1%E5%88%86%E8%A7%A3)
+3. [功能描述](https://github.com/xxr5566833/Game/wiki/%E5%8A%9F%E8%83%BD%E6%8F%8F%E8%BF%B0)
+4. [api描述](https://github.com/xxr5566833/Game/wiki/api-reference)
+5. [编码约定](https://github.com/xxr5566833/Game/wiki/%E7%AE%80%E5%8D%95%E7%9A%84%E7%BC%96%E7%A0%81%E7%BA%A6%E5%AE%9A)
