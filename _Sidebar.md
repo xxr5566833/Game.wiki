@@ -3,3 +3,4 @@
 3. [功能描述](https://github.com/xxr5566833/Game/wiki/%E5%8A%9F%E8%83%BD%E6%8F%8F%E8%BF%B0)
 4. [api描述](https://github.com/xxr5566833/Game/wiki/api-reference)
 5. [编码约定](https://github.com/xxr5566833/Game/wiki/%E7%AE%80%E5%8D%95%E7%9A%84%E7%BC%96%E7%A0%81%E7%BA%A6%E5%AE%9A)
+6. [贡献分分配规则](https://github.com/xxr5566833/Game/wiki/%E8%B4%A1%E7%8C%AE%E5%88%86%E5%88%86%E9%85%8D%E8%A7%84%E5%88%99)
