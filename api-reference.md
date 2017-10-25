@@ -1,4 +1,4 @@
-##接下来是目前想清楚的api文档
+## 接下来是目前想清楚的api文档
 
 
 ### 1. ProjectGenerator（个人感觉这是一个单例对象）
@@ -86,32 +86,33 @@ BUG的数量(`number require_.bugnum`).
 ##### 4. 种类(string category_)
 
 供以后扩展，现在可以先不考虑具体逻辑
-##### 3. 状态位(number state_)
+
+##### 5. 状态位(number state_)
 
 一个项目目前自己有这么几种状态：①已产生但未被接受②被接受且尚未完成③被接受已经被完成④被接受却失败
 
-##### 4. 种类(string category_)
+##### 6. 种类(string category_)
 
 属于哪一类
 （可能有的种类之后再确定）
 
-##### 5. 报酬(number reward_)
+##### 7. 报酬(number reward_)
 
 这个项目的酬金
 
-##### 6. deadline(number deadline_)
+##### 8. deadline(number deadline_)
 
 这个项目最长几天需要完成
 
-##### 7. 所属公司(Company company_)
+##### 9. 所属公司(Company company_)
 
 这个项目被交给哪个公司完成
 
-##### 8. 接受时间(number receiveDay_)
+##### 10. 接受时间(number receiveDay_)
 
 现在规定时间按天为单位，所以这里需要记录下来接受时在第几天
 
-##### 9. 完成时间(number finishDay_)
+##### 11. 完成时间(number finishDay_)
 
 记录下完成时在第几天，可以提供给评价公司成绩时使用，或者记录时使用
 
@@ -468,9 +469,6 @@ return 以某种格式的日期，供UI使用
 可供选择的人员数组
 
 （现在先固定可选人员，之后会增加不同档次的人才市场）
-
-##### 2. 
-
 
 #### functions:
 
