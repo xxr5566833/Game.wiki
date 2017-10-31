@@ -7,7 +7,7 @@
 
 ##### 1. Project projects_[N]
 
-保存了上次产生的 `N` 个任务的信息，一开始是 `null`，一旦调用一次 `createProject` 后更新，所以 `ProjectGenerator` 不仅可以产生任务还会负责监管任务，就好比自己有一个外包项目需要交给外包公司来做，那么自己需要监视外包公司是否及时完成
+保存了上次产生的 `N` 个任务的信息，一开始是 `null`，一旦调用一次 `createProject` 后可能更新
 
 #### functions:
 
@@ -15,11 +15,11 @@
 
 首先遍历自己的 `projects_` 数组：
 
-1. 对于每一个 `project` ，如果是 `null` ，就需要全部重新产生。
+1. 对于每一个 `project` ，如果是 `null` ，就需要全部重新产生，调用`this.updateAll()`。
 
 2. 如果 `projects_` 数组中都是未被接受过的，那么就不更新。
 
-3. 如果有 `project` 是已被接受且成功或者失败了，那么全部重新产生。
+3. 如果有 `project` 是已被接受且成功或者失败了，那么调用`this.updateAll()`。
 
 具体的产生逻辑：根据对这个公司的评价，产生适合它的N个档次的任务，并存到自己的属性中，供UI界面显示以及之后的选择。
 
@@ -45,6 +45,12 @@
 
 同时会增加这个这个 `project` 对应公司的评价;
 
+##### 4. void updateAll()
+
+根据即将定好的游戏机制，产生适宜难度和报酬的三个任务
+
+##### 5. generateProject() （这个方法暂定为这样，因为游戏机制还不确定）
+返回一个新的任务
 
 
 
@@ -52,25 +58,19 @@
 
 #### properties:
 
-##### 1. 需要达到的三个标准(object require_)：
-
-以下都是整数。
+##### 1. 需要达到的两个标准(object require_)：
 
 UI的优劣程度(`number require_.ui`)，   
 功能的优劣程度(`number require_.func`),   
-BUG的数量(`number require_.bugnum`).
 
-（有没有更好的属性推荐？）
+（暂定）
 
 
-##### 2. 目前达到的三个标准(object current_)：
-
-以下都是整数。
-
+##### 2. 目前达到的两个标准(object current_)：
 
 目前UI的优劣程度(`number current_.ui`)，   
 目前功能的优劣程度(`number current_.func`),   
-目前BUG的数量(`number current_.bugnum`).
+（暂定）
 
 ##### 3. 状态位(eState state_)
 
@@ -87,28 +87,24 @@ BUG的数量(`number require_.bugnum`).
 
 供以后扩展，现在可以先不考虑具体逻辑
 
-##### 5. 种类(string category_)
 
-属于哪一类
-（可能有的种类之后再确定）
-
-##### 6. 报酬(number reward_)
+##### 5. 报酬(number reward_)
 
 这个项目的酬金
 
-##### 7. deadline(number deadline_)
+##### 6. deadline(number deadline_)
 
 这个项目最长几天需要完成
 
-##### 8. 所属公司(Company company_)
+##### 7. 所属公司(Company company_)
 
 这个项目被交给哪个公司完成
 
-##### 9. 接受时间(number receiveDay_)
+##### 8. 接受时间(number receiveDay_)
 
 现在规定时间按天为单位，所以这里需要记录下来接受时在第几天
 
-##### 10. 完成时间(number finishDay_)
+##### 9. 完成时间(number finishDay_)
 
 记录下完成时在第几天，可以提供给评价公司成绩时使用，或者记录时使用
 
@@ -120,6 +116,10 @@ BUG的数量(`number require_.bugnum`).
 
 @require：attribute 属于{`"ui"`,`"func"`,`"bugnum"`}之一，表示要增加的属性的类型；increment >=0 表示增加的数值；
 
+@modify:`this`
+
+@effect：if attribute is not in {`ui`,`func`},then throw `"error attribute"+attribute`; else 在对应属性上加值
+
 attribute对应的属性增加相应的数值
 
 ##### 2. boolean isFinished()
@@ -130,9 +130,93 @@ attribute对应的属性增加相应的数值
 
 根据当前时间和项目被接受时间判断是否已经逾期
 
-##### 4. 这里省去各种各样的set方法和get方法，方法的名字就遵循set/get+属性名，但注意方法名字没有后面的那一个`-`
+##### 4. void setRequire(object require)
+@require:`require`合法
 
+@modify:`this`
 
+@effect:
+	this.requireUi_=require.ui;
+    this.requireFunc_=require.func;
+##### 5. object getRequire()
+
+@effects: 返回一个`object`类型的`require`，其中：
+
+	require.func=this.requireFunc_;
+    require.ui=this.requireUi_;
+
+##### 6. object getCurrent()
+
+@effects: 返回一个`object`类型的`current`，其中：
+
+	current.func=this.currentFunc_;
+    current.ui=this.currentUi_;
+##### 7. object setState(object state)
+@require:`state` 合法
+
+@modify:`this`
+
+@effect:`this.state_=state;`
+
+##### 8. void getState()
+
+@effect: 返回`this.state_`
+
+##### 9. setCategory(type)
+
+设置自己的种类为type_
+
+##### 10. getCategory()
+
+获得自己的种类type_
+
+##### 11. setReward(reward)
+
+@require:reward 是个整数，且大于等于0
+
+@modify:`this`
+
+@effect:
+
+	this.reward_=reward;
+
+##### 12. getReward()
+
+返回自己的报酬
+
+##### 13. setDeadline(deadline)
+
+设置`this.deadline_`为deadline
+
+##### 14. getDeadline()
+
+返回自己的报酬
+
+##### 15. setReceiveDay(receiveday)
+
+设置自己的被接受日期
+
+##### 16. getReceiveDay()
+
+获得自己的被接受日期
+
+##### 17. setFinishDay(finishday)
+
+设置自己的完成日期
+
+##### 18. getFinishDay()
+
+返回自己的完成日期
+
+##### 19. init(object project)
+
+利用参数`project`初始化this的属性，其中主要设置：
+
+		this.setCategory(project.category);
+        this.setRequire(project.require);
+        this.setDeadline(project.deadline);
+        this.setReward(project.reward);
+        this.state_=projectstate.notReceived;
 
 ### 3. Company
 
@@ -157,7 +241,7 @@ attribute对应的属性增加相应的数值
 
 ##### 1. receiveProject(Project project)
 
-@require:project!=null && project.repOK()(这个project合法)
+@require:project!=null && project合法
 
 在用户选中了一个任务，并点击了`确定`按钮后，会触发这个方法；
 
@@ -179,9 +263,11 @@ attribute对应的属性增加相应的数值
 ##### 5. boolean hire(Person person)
 
 
-调用 `personControl_` 的`hire`，如果返回 `false` ，那么雇佣失败，返回 `false`
-
-如果雇佣成功，那么返回`true`
+调用 `this.personControl_.getComponent('PersonControl')` 的`canHire`：
+1. 如果返回 `false` ，那么雇佣失败，返回 `false`
+2. 如果返回 `true`，调用`this.account_`的`isEnough(person.getEmployMoney())`方法：
+	1. 如果返回`false`，那么雇佣失败，返回`false`
+	2. 如果返回`true`，那么执行`this.account_.getComponent('Account').expend(person.getEmployMoney())`，再执行`this.personControl_.getComponent('PersonControl').hire(person)`，最后返回`true`
 
 ##### 6. boolean fire(Person person)
 
@@ -272,9 +358,19 @@ gold_+=num;
 
 #### functions:
 
+##### 0. boolean canHire(Person person)
+
+目前的逻辑就是，如果已经满了，那么返回false，没有满返回true
+（之后可能加入某些人物雇佣的特殊条件，故目前需要拿待雇佣的person作为参数）
+
 ##### 1. boolean hire(Person person)
 
-@require：自己的列表中没这个person且这个person合法
+@require：自己的列表中没这个person；且这个person合法；
+且当前没有达到最大人数
+
+@modify:this
+
+@effect:
 
 判断是不是人员已满：
 
@@ -343,15 +439,9 @@ gold_+=num;
 
 管理能力 ability_.management
 
-架构能力 ability_.structure
-
-测试能力 ability_.test
-
 艺术能力 ability_.art
 
-创新能力 ability_.creativity
-
-（具体拿什么属性表示一个人的能力还有待商榷）
+（暂定）
 
 ##### 2. 薪资 salary_
 
@@ -369,6 +459,9 @@ gold_+=num;
 
 ##### 5. 正在做的任务 project_
 
+##### 6. 雇佣金 employMoney_
+
+雇佣这个人时需要的金钱
 
 
 #### Functions:
@@ -403,6 +496,9 @@ gold_+=num;
 
 （这里人员的state与personcontrol的flag重复，之所以这样是为了以后设置人员的动画做准备，之后UI需要加上人员不同状态的不同动作，而且之后会加入`休息`状态，但是目前还没想清这块逻辑）
 
+##### 5. setSalary(salary)
+
+##### 6. setEmployMoney(money)
 
 ### 7. Date
 
