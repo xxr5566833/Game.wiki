@@ -1,4 +1,4 @@
-## 接下来是目前想清楚的api文档
+## 一.Game场景api：
 
 
 ### 1. ProjectGenerator（个人感觉这是一个单例对象）
@@ -121,6 +121,9 @@ UI的优劣程度(`number require_.ui`)，
 记录下完成时在第几天，可以提供给评价公司成绩时使用，或者记录时使用
 
 （这里正在考虑要不要把公司作为一个全局单一对象，这样每个项目所属公司就是确定的，但是考虑到可扩展性，这里加了这个属性）
+
+##### 10. 任务描述(string content_)
+增加游戏趣味性的任务描述，比如这是一个“办公系统软件”等等
 
 #### Functions:
 
@@ -436,12 +439,27 @@ gold_+=num;
 
 
 
-##### 6. update()
+##### 7. update()
 
 每隔一段时间（待确定多长），判断如下逻辑；
 
 1. 如果当前状态`flag`为false，表示不工作，什么也不做（或许这里可以用于加上动画的控制）
 2. 如果当前状态`flag`为true，那么调用自己的`commit`方法；
+3. 并执行paySalary()
+
+##### 8. paySalary()
+
+如果当前时间是某个月1号，那么支付当前每个人的工资（这里也别用事件触发了，就直接依次调用Account的expend(person.getSalary(),"xxx工资支付")）就好吧
+
+##### 9. train(person,type)
+@require:type 必须是`{"art","manage","coding"}`中的一种
+
+具体的游戏机制还需要，这里就先简单的实现：对于某个person，提升他的某种ability，即调用`changeAbility(type,num)`
+
+##### 10. onload()
+
+需要在一开始初始化时提前init两个人物出来
+
 
 
 
@@ -536,6 +554,16 @@ gold_+=num;
 
 ##### 9. getProfession()和setProfession(profession)
 
+##### 10. changeAbility(type,num)
+
+提升`type`方面属性`num`点
+
+##### 11. init(person)
+
+根据参数person的相关信息初始化一个人物，后面的人物信息的读档恢复也可能用这个
+
+
+
 ### 7. Date
 
 存储当前的日期
@@ -598,6 +626,15 @@ return 以某种格式的日期，供UI使用
 
 （现在先固定可选人员，之后会增加不同档次的人才市场）
 
+##### 2. number level_
+当前人才市场等级
+
+##### 3. number cost_
+
+招募一次所需要的花费
+
+
+
 #### functions:
 
 ##### 1. showPersons()
@@ -621,10 +658,42 @@ return 以某种格式的日期，供UI使用
 
 1. 如果返回true。那么就把这个person加入到自己的列表中
 
+##### 4. init()
+
+根据当前这个人才市场的level，初始化它的person数组等数据
+
+
+### 9. Game
+Game类，定义了游戏的控制逻辑
+
+#### 1. void pause()
+调用cc.director.pause()方法来实现暂停
+
+#### 2. void resume()
+
+调用cc.director.resume()来实现游戏继续
+
+#### 3. void save()
+
+保存当前的游戏状态数据到一个文件中，但具体细节需要实现后再定义
+
+### 10. PGControl
+
+控制各个projectGenerator，以后会实现依次开放不同等级人才市场，现在就全部开放
 
 
 
 
+## 二.loding场景api：
 
+### 1. SceneControl
+
+#### 1.void startGame()
+
+开始一局新的游戏
+
+#### 2. void continueGame()
+
+读取文件，并继续游戏
 
 
