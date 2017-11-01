@@ -65,12 +65,24 @@ UI的优劣程度(`number require_.ui`)，
 
 （暂定）
 
+在具体实现时，因为cocos creator的type中不允许是自己定义的object，故这里只能分开写：
+
+`requireUi_`
+
+`requireFunc_`
+
 
 ##### 2. 目前达到的两个标准(object current_)：
 
 目前UI的优劣程度(`number current_.ui`)，   
 目前功能的优劣程度(`number current_.func`),   
 （暂定）
+
+同上，分别为
+
+`currentUi_`
+
+`currentFunc_`
 
 ##### 3. 状态位(eState state_)
 
@@ -217,6 +229,12 @@ attribute对应的属性增加相应的数值
         this.setDeadline(project.deadline);
         this.setReward(project.reward);
         this.state_=projectstate.notReceived;
+##### 20. getContent()
+
+
+##### 21. setContent(string content)
+
+set这个project的工作描述，
 
 ### 3. Company
 
@@ -431,17 +449,25 @@ gold_+=num;
 
 #### properties:
 
-##### 1. 描述一个人能力的6个属性(object ability_):
+##### 1. 描述一个人能力的3个属性(object ability_):
 
 都是整数：
 
 编程能力 ability_.coding
 
-管理能力 ability_.management
+管理能力 ability_.manage
 
 艺术能力 ability_.art
 
 （暂定）
+
+具体实现时，属性分别为：
+
+`abilityCoding_`
+
+`abilityManage_`
+
+`abilityArt_`
 
 ##### 2. 薪资 salary_
 
@@ -462,6 +488,10 @@ gold_+=num;
 ##### 6. 雇佣金 employMoney_
 
 雇佣这个人时需要的金钱
+
+##### 7. 名字 name_
+
+##### 8. 职业 profession_
 
 
 #### Functions:
@@ -496,9 +526,15 @@ gold_+=num;
 
 （这里人员的state与personcontrol的flag重复，之所以这样是为了以后设置人员的动画做准备，之后UI需要加上人员不同状态的不同动作，而且之后会加入`休息`状态，但是目前还没想清这块逻辑）
 
-##### 5. setSalary(salary)
+##### 5. setSalary(salary) 和 getSalary()
 
-##### 6. setEmployMoney(money)
+##### 6. setEmployMoney(money) 和 getEmployMoney()
+
+##### 7. setName(name) 和 getName()
+
+##### 8. getAbility()和setAbility(ability)
+
+##### 9. getProfession()和setProfession(profession)
 
 ### 7. Date
 
