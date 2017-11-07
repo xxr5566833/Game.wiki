@@ -601,11 +601,12 @@ return time_
 ```
 count_+=1;
 
-if(count_ >= speedPerday)
+if(count_ >= speedPerday) {
 
-	updateDate()
+	updateDate();
 	
-	count_=0
+	count_=0;
+}
 ```
 ##### 4. string getDate()
 
