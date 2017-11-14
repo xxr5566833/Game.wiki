@@ -1,13 +1,19 @@
 ## 一.Game场景api：
 
 
-### 1. ProjectGenerator（个人感觉这是一个单例对象）
+### 1. ProjectGenerator
+
+任务发布类
+
+***
 
 #### properties:
 
 ##### 1. Project projects_[N]
 
 保存了上次产生的 `N` 个任务的信息，一开始是 `null`，一旦调用一次 `createProject` 后可能更新
+
+目前暂定为3个任务
 
 #### functions:
 
@@ -47,42 +53,52 @@
 
 ##### 4. void updateAll()
 
-根据即将定好的游戏机制，产生适宜难度和报酬的三个任务
+（待定）
 
-##### 5. generateProject() （这个方法暂定为这样，因为游戏机制还不确定）
-返回一个新的任务
+产生三次，
 
+每一次随机产生一个level，然后产生这个level对应的project
+
+##### 5. generateProject(level) （这个方法暂定为这样，因为游戏机制还不确定）
+根据level返回一个新的任务
+
+
+##### 6. getProjects（）
+
+返回`projects_`
+
+##### 7. pause()
+
+`this.unschedule(this.changeRequire);`
+
+##### 8. resume()
+
+`this.schedule(this.changeRequire, 2);`
+
+##### 9. changeRequire()
+
+目前设置的一个随机事件，该需求导致当前`personControl`的正在做的任务的开发点数损失(目前暂定损失为原来的0.8)
 
 
 ### 2. Project
 
+***
+
 #### properties:
 
-##### 1. 需要达到的两个标准(object require_)：
+##### 1. 需要达到的两个标准：
 
-UI的优劣程度(`number require_.ui`)，   
-功能的优劣程度(`number require_.func`),   
+UI的优劣程度 `requireUi_`，   
+功能的优劣程度 `requireFunc_`,   
 
 （暂定）
 
-在具体实现时，因为cocos creator的type中不允许是自己定义的object，故这里只能分开写：
 
-`requireUi_`
+##### 2. 目前达到的两个标准：
 
-`requireFunc_`
+目前UI的优劣程度 `currentUi_`，   
+目前功能的优劣程度 `currentFunc_`,   
 
-
-##### 2. 目前达到的两个标准(object current_)：
-
-目前UI的优劣程度(`number current_.ui`)，   
-目前功能的优劣程度(`number current_.func`),   
-（暂定）
-
-同上，分别为
-
-`currentUi_`
-
-`currentFunc_`
 
 ##### 3. 状态位(eState state_)
 
@@ -106,7 +122,7 @@ UI的优劣程度(`number require_.ui`)，
 
 ##### 6. deadline(number deadline_)
 
-这个项目最长几天需要完成
+这个项目最长几周需要完成
 
 ##### 7. 所属公司(Company company_)
 
@@ -136,6 +152,9 @@ UI的优劣程度(`number require_.ui`)，
 @effect：if attribute is not in {`ui`,`func`},then throw `"error attribute"+attribute`; else 在对应属性上加值
 
 attribute对应的属性增加相应的数值
+
+但是在实际测试时发现可能会出现增加超过相应的要求值，所以这里检测如果（以func属性为例）`this.currentFunc_ > this.requireFunc_`
+那么`this.currentFunc_ = this.requireFunc_`，即维持当前的属性最大是要求的属性
 
 ##### 2. boolean isFinished()
 
@@ -225,13 +244,8 @@ attribute对应的属性增加相应的数值
 
 ##### 19. init(object project)
 
-利用参数`project`初始化this的属性，其中主要设置：
-
-		this.setCategory(project.category);
-        this.setRequire(project.require);
-        this.setDeadline(project.deadline);
-        this.setReward(project.reward);
-        this.state_=projectstate.notReceived;
+利用参数`project`初始化this的属性，`project`是存project的json列表中的一项，其中主要设置：
+`content_`,`reward_`,`deadline_`,`category_`,`name_`,`requireUi_`,`requireFunc_`,`level_`
 ##### 20. getContent()
 
 
@@ -242,6 +256,8 @@ set这个project的工作描述，
 ### 3. Company
 
 #### properties:
+
+***
 
 ##### 1. Account account_
 
@@ -257,6 +273,7 @@ set这个project的工作描述，
 
 多个项目以后有时间好好规划后再拓展
 
+***
 
 #### functions:
 
@@ -308,15 +325,23 @@ set这个project的工作描述，
 
 会计类负责账单的记录和资金管理
 
+***
+
 #### properties:
 
 ##### 1. gold_
 
 表示当前的资金
 
-##### 2. records_
+##### 2. records_	（待考虑）
 
-表示资金流动记录（待考虑）
+表示资金流动记录
+
+##### 3. negFlag_ 	（待考虑）
+
+资产从正到负时设置这个标志位为`false`，从负到正就设置为`true`
+
+***
 
 #### functions:
 
@@ -327,20 +352,46 @@ gold_+=num;
 
 同时记录下cause
 
+(待考虑)如果当前金钱达到了最大Number的十分之一，那么为了防止溢出就把当前金钱减半。
+
 ##### 2. boolean expend(number num,string cause )
 
-计算`gold_-num`
+计算`gold_ - num`
 
-1. 如果结果小于0，那么结合可能的UI提示信息，并return false
-2. 如果结果大于等于0，那么记录下相应的cause，并return true
+（待考虑）
+
+1. 如果结果小于0，就把当前`gold_`设置为`gold_ - num`，
+	1. 如果`negFlag_`是`false`那么提示相应信息，并置`negFlag_`为`true`，表示从正资产到负资产需要提示相应信息
+	
+最后返回`false`
+
+2. 如果结果大于等于0，那么直接返回`true`
 
 ##### 3. boolean isEnough(number num)
 
 判断当前资金`gold_`是否够`num`的支出，仅仅是判断而不会影响自己的`gold_`
 
-##### 3. update(dt)
+##### 4. void pause()
 
-随时更新相应的label为当前的金钱
+`unschedule` `load`方法
+
+##### 5. void resume()
+
+`schedule` `loan`方法为每秒执行一次
+
+##### 6. onload()
+
+在onload函数中初始化自己的`msgBoxControl`属性
+
+##### 7. void loan()
+（待考虑）
+
+判断`gold_`是否小于0
+
+1. 如果小于0，那么设置`gold_`为`Math.floor(this.gold_ * 1.01)`
+	1. 如果`gold_`小于`-5000万`,那么①输出相应信息②停止当前音乐③加载`end`场景
+
+
 
 
 
@@ -350,6 +401,8 @@ gold_+=num;
 
 相当于人事部吧
 
+***
+
 #### propertites:
 
 ##### 1. 职员数组 persons_[]
@@ -358,30 +411,30 @@ gold_+=num;
 
 ##### 2. 当前员工数量 currentNum_
 
-当前有多少员工
+当前有多少员工，初始为0
 
 ##### 3. 当前最大员工数量 maxNum_
 
-当前最多可以有多少员工
+当前最多可以有多少员工，暂时设置为5
 
 ##### 4. boolean flag_
 
 是否在工作状态,默认值为false，表示不在工作状态
 
-（这个状态主要用于update时的判断）
+##### 5. 当前在做的 Project project_
 
-##### 5. 要做的 Project project_
+只有在`flag_`为true时，这个属性才有意义
 
-
+***
 
 #### functions:
 
-##### 0. boolean canHire(Person person)
+##### 1. boolean canHire()
 
 目前的逻辑就是，如果已经满了，那么返回false，没有满返回true
-（之后可能加入某些人物雇佣的特殊条件，故目前需要拿待雇佣的person作为参数）
 
-##### 1. boolean hire(Person person)
+
+##### 2. boolean hire(Person person)
 
 @require：自己的列表中没这个person；且这个person合法；
 且当前没有达到最大人数
@@ -392,16 +445,23 @@ gold_+=num;
 
 判断是不是人员已满：
 
-1. 如果当前已满，那么可以提示一些信息，并返回false
-2. 如果没满，那么增加这个员工并返回true
+1. 如果当前已满，那么返回false
+2. 如果没满，那么：
+	1. `currentNum_`增加1
+	2. 设置`person`的`project_`属性为自己的`project_`
+	3. `persons_`中加入`person`
+	4. 返回`true`
 
-##### 2. fire(Person person)
+##### 3. Person fire(Number index)
 
-@require: 自己的列表中有这个员工且在这个person合法
+@require: `index`和当前`persons_`数组的其中某个`person`元素的`index_`相等
 
-从数组中去掉这个员工，返回true
+遍历`persons_`，由`index`找出这个员工
 
-##### 3. void work(Project project)
+1. 如果找到了，从`persons_`中去掉这个员工，`currentNum_`自减1,返回这个员工
+2. 没找到，返回`null`
+
+##### 4. void work(Project project)
 
 表示要开始做这个项目
 
@@ -421,64 +481,63 @@ gold_+=num;
 
 ##### 5. void commit()
 
+1. 如果`flag_`为false，表示不在工作状态，直接return
+
+如果`flag_`为true
+
 遍历所有员工，调用每个人的commit方法;
 
 然后判断当前`project_`是否已经完成：
 
-1. 如果当前项目已经完成了，那么先调用自己的`stop`方法，并直接调用`projectGenerator`的`finishProject`方法（因为`projectGenerator`的全局性，这里不需要通过Company来传递了）;
+1. 如果当前项目已经完成了，那么先调用自己的`stop`方法，并直接调用`projectGenerator`的`finishProject`方法
 2. 如果当前项目并未完成，那么判断：
-	1. 如果当前项目已经逾期，那么我们先调用自己的`stop`方法，并调用`projectGenerator`的`failProject`方法（我们的公司是个诚实的公司...原来是想着让`projectGenerator`来判断，但是那样`projectGenerator`需要一直检查，不如在这里让公司自己判断项目是不是逾期，逾期自动触发相应逻辑）
+	1. 如果当前项目已经逾期，那么我们先调用自己的`stop`方法，并调用`projectGenerator`的`failProject`方法
 	2. 如果还没有逾期，那么什么都不做
 
 ##### 6. showPersons()
 
-返回所有person的信息，这里可以自己选择合适的形式
+返回`persons_`
 
-
-
-##### 7. update()
-
-每隔一段时间（待确定多长），判断如下逻辑；
-
-1. 如果当前状态`flag`为false，表示不工作，什么也不做（或许这里可以用于加上动画的控制）
-2. 如果当前状态`flag`为true，那么调用自己的`commit`方法；
-3. 并执行paySalary()
 
 ##### 8. paySalary()
 
-如果当前时间是某个月1号，那么支付当前每个人的工资（这里也别用事件触发了，就直接依次调用Account的expend(person.getSalary(),"xxx工资支付")）就好吧
+（待定）
 
-##### 9. train(person,type)
-@require:type 必须是`{"art","manage","coding"}`中的一种
-
-具体的游戏机制还需要，这里就先简单的实现：对于某个person，提升他的某种ability，即调用`changeAbility(type,num)`
-
+1. 如果当前日期余90不是1，那么return
+2. 如果是1，那么计算自己的员工的总工资
+	1. 如果为0，什么都不做
+	2. 如果大于0，那么调用`Account`的`expend`方法，并输出提示信息
+	
 ##### 10. onload()
 
 需要在一开始初始化时提前init两个人物出来
 
 ##### 11. isWorking()
 
-是否在工作状态，返回this.flag_即可
+是否在工作状态，返回`this.flag_`即可
+
+##### 12. void pause()
+
+`unschedule` `commit`方法和`paySalary`方法
+
+##### 13. void resume()
+
+`schedule` `commit`方法和`paySalary`方法 ，频率为1s
+
+##### 14. getProject()
+
+返回`project_`
 
 
 
 
 ### 6. Person
 
+***
+
 #### properties:
 
-##### 1. 描述一个人能力的3个属性(object ability_):
-
-都是整数：
-
-编程能力 ability_.coding
-
-管理能力 ability_.manage
-
-艺术能力 ability_.art
-
-（暂定）
+##### 1. 描述一个人能力的3个属性:
 
 具体实现时，属性分别为：
 
@@ -490,15 +549,17 @@ gold_+=num;
 
 ##### 2. 薪资 salary_
 
-一个人每个月需要的工资
+一个人需要的工资
 
 ##### 3. 状态 state_
+（待定）
 
 这个人目前的状态，可能有：①闲着②工作③放假
 
 状态与这个人物表现出的动作有关
 
 ##### 4. 所属公司 company_
+（似乎根本不需要，删掉）
 
 引用，这个人所属的公司
 
@@ -512,23 +573,28 @@ gold_+=num;
 
 ##### 8. 职业 profession_
 
+##### 9. index_ 唯一标识码
+
+##### 10. supplicateLine 
+
+这个名字以后可能要改.. 目前暂定为被解雇时的台词
+
+***
 
 #### Functions:
 
-##### 1. getCommit()
+##### 1. getCommit(persons)
 
-(就是因为这个函数我们需要让每个人知道他们在做什么项目)
+根据游戏策划给的公式得到它的贡献值
 
-根据这个人的能力值，获得他在一段时间（这里还有待商榷，需要确定职员对项目每隔多长时间贡献一次）内可以对项目的属性贡献多少（这里的算法涉及到人员的能力->对项目属性的贡献 这个转化算法，这关系到可玩性，所以需要一起商量）
+##### 2. commit(persons)
+（暂定）
 
-而且要根据project当前已经达到的点数来确定自己的贡献值，对于已经达到目标的属性不需要增加了
+先通过`this.getCommit(persons) `获得自己可以做的贡献点数
 
+然后通过`project.augment()`方法增加对应的点数
 
-##### 2. commit()
-
-先通过this.getCommit() 获得自己可以做的贡献点数
-
-然后通过project.augment()方法增加对应的点数
+这里暂定`ui`和`func`这两个属性都加
 
 ##### 3. work(Project project)
 
@@ -555,13 +621,11 @@ gold_+=num;
 
 ##### 9. getProfession()和setProfession(profession)
 
-##### 10. changeAbility(type,num)
-
 提升`type`方面属性`num`点
 
 ##### 11. init(person)
 
-根据参数person的相关信息初始化一个人物，后面的人物信息的读档恢复也可能用这个
+根据参数person的相关信息初始化一个人物
 
 
 
@@ -569,55 +633,42 @@ gold_+=num;
 
 存储当前的日期
 
+***
+
 #### properties:
 
 ##### 1. number time_
 
-以天为单位的日期，初始为0，每隔speedPerday增加1
+以天为单位的日期，初始为0
 
-##### 2. number speedPerday_
-
-每隔多少帧增加一天,在设置游戏速度可能会用到，会设置正常和较快两个档位
-
-##### 3. number count_
-
-距离上次日期更新后过了多少帧
+---
 
 #### functions:
 
 ##### 1. void updateDate()
 
-time_+=1
-
-当遇到每个月第一天就发出员工工资支付事件
+`time_`+=1
 
 ##### 2. number getDate()
 
-return time_
+return `time_`
 
-（经过测试，update的执行顺序是按照场景中的结点从上到下，从父到子依次执行的，所以我这里把Date组件放在最前面）
+##### 3. void resume()
 
-##### 3. update()
-```
-count_+=1;
+重新`schedule` `updateDate`方法，频率为1秒
 
-if(count_ >= speedPerday)
+##### 4. void pause()
 
-	updateDate()
-	
-	count_=0
-```
-##### 4. string getDate()
+`unschedule` `updateDate`方法
 
-return 以某种格式的日期，供UI使用
-
-##### 5. TODO: 日程调用，统领所有每帧运行的函数
 
 
 
 ### 8. PersonGenerator
 
 人才市场吧算是
+
+***
 
 #### properties:
 
@@ -627,60 +678,81 @@ return 以某种格式的日期，供UI使用
 
 （现在先固定可选人员，之后会增加不同档次的人才市场）
 
-##### 2. number level_
-当前人才市场等级
-
-##### 3. number cost_
-
-招募一次所需要的花费
-
-
+***
 
 #### functions:
 
-##### 1. showPersons()
+##### 1. showPersons(level)
 
-返回每个person的信息，供UI显示
+(待定)
 
-##### 2. removePerson(Person person)
+目前是随机的选择一个level的人才列表
 
-在用户点击`雇佣`按钮后，会触发这个函数
+
+##### 2. removePerson(Number index)
+
+(这个方法待考虑)
+
+前端传入`index`，以识别该招哪个人
+
+首先由`index`找到这个人
 
 调用Company的hire方法，
 
 1. 如果返回true，那么就在自己的列表中去掉这个person
 2. false可能有信息的提示，具体再定
 
-##### 3. addPerson(Person person)
+##### 3. addPerson(Number index)
 
-在用户点击`解雇`按钮后触发这个函数
+前端传入要解雇的人的`index`
 
 调用Company的fire方法，
 
 1. 如果返回true。那么就把这个person加入到自己的列表中
 
-##### 4. init()
+##### 4. init(persons)
 
-根据当前这个人才市场的level，初始化它的person数组等数据
+`persons`是人物信息的json文件中提取出的人物列表
+
+##### 5. onload()
+
+目前的onload方法还有些乱，待整理好后更新，主要还是不同招聘的具体机制未实现
 
 
 ### 9. Game
+
 Game类，定义了游戏的控制逻辑
 
-#### 1. void pause()
-调用cc.director.pause()方法来实现暂停
+***
 
-#### 2. void resume()
+#### properities:
 
-调用cc.director.resume()来实现游戏继续
+##### 1. music
 
-#### 3. void save()
+背景音乐..
 
-保存当前的游戏状态数据到一个文件中，但具体细节需要实现后再定义
+***
 
-### 10. PGControl
+#### functions:
 
-控制各个projectGenerator，以后会实现依次开放不同等级人才市场，现在就全部开放
+##### 1. void pause()
+
+分别调用`PersonControl`,`Date`,`Account`,`ProjectGenerator`的`pause`方法
+
+##### 2. void resume()
+
+分别调用`PersonControl`,`Date`,`Account`,`ProjectGenerator`的`resume`方法
+
+##### 3. onload()
+
+初始化时：
+
+1. 把人物信息读入，并调用`PersonGenerator`的`init`方法
+2. 把项目信息读入，并调用`ProjectGenerator`的`init`方法
+3. 调用`resume`
+4. 播放`music`
+
+##### 4. 关于save和load各种方法需要等接下来验证正确后再补上
 
 
 
