@@ -2,6 +2,21 @@
 2. [任务分解](https://github.com/xxr5566833/Game/wiki/%E4%BB%BB%E5%8A%A1%E5%88%86%E8%A7%A3)
 3. [功能描述](https://github.com/xxr5566833/Game/wiki/%E5%8A%9F%E8%83%BD%E6%8F%8F%E8%BF%B0)
 4. [界面框架](https://github.com/xxr5566833/Game/wiki/%E7%95%8C%E9%9D%A2%E6%A1%86%E6%9E%B6) 
-4. [api描述](https://github.com/xxr5566833/Game/wiki/api-reference)
-5. [编码约定](https://github.com/xxr5566833/Game/wiki/%E7%AE%80%E5%8D%95%E7%9A%84%E7%BC%96%E7%A0%81%E7%BA%A6%E5%AE%9A)
-6. [贡献分分配规则](https://github.com/xxr5566833/Game/wiki/%E8%B4%A1%E7%8C%AE%E5%88%86%E5%88%86%E9%85%8D%E8%A7%84%E5%88%99)
+5. [api描述](https://github.com/xxr5566833/Game/wiki/api-reference)
+6. 详细api规定
+	+ game场景
+		+ 后端
+			+ [Account](https://github.com/xxr5566833/Game/wiki/Account)
+			+ [Company](https://github.com/xxr5566833/Game/wiki/Company)
+			+ [Date](https://github.com/xxr5566833/Game/wiki/Date)
+			+ [Game](https://github.com/xxr5566833/Game/wiki/Game)
+			+ [Person](https://github.com/xxr5566833/Game/wiki/Person)
+			+ [PersonControl](https://github.com/xxr5566833/Game/wiki/PersonControl)
+			+ [PersonGenerator](https://github.com/xxr5566833/Game/wiki/PersonGenerator)
+			+ [ProjectGenerator](https://github.com/xxr5566833/Game/wiki/ProjectGenerator)
+			+ [Project](https://github.com/xxr5566833/Game/wiki/Project)
+		+ 前端
+	+ loading场景
+	+ end场景
+7. [编码约定](https://github.com/xxr5566833/Game/wiki/%E7%AE%80%E5%8D%95%E7%9A%84%E7%BC%96%E7%A0%81%E7%BA%A6%E5%AE%9A)
+8. [贡献分分配规则](https://github.com/xxr5566833/Game/wiki/%E8%B4%A1%E7%8C%AE%E5%88%86%E5%88%86%E9%85%8D%E8%A7%84%E5%88%99)

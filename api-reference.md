@@ -82,7 +82,7 @@
 
 ### 2. Project
 
-***
+项目类
 
 #### properties:
 
@@ -329,7 +329,7 @@ set这个project的工作描述，
 
 #### properties:
 
-##### 1. gold_
+##### 1. double gold_
 
 表示当前的资金
 
@@ -346,7 +346,7 @@ set这个project的工作描述，
 #### functions:
 
 
-##### 1. void profit(number num， string cause)
+#####  void profit(number num， string cause)
 
 gold_+=num;
 
@@ -354,7 +354,7 @@ gold_+=num;
 
 (待考虑)如果当前金钱达到了最大Number的十分之一，那么为了防止溢出就把当前金钱减半。
 
-##### 2. boolean expend(number num,string cause )
+#####  boolean expend(number num,string cause )
 
 计算`gold_ - num`
 
@@ -367,23 +367,23 @@ gold_+=num;
 
 2. 如果结果大于等于0，那么直接返回`true`
 
-##### 3. boolean isEnough(number num)
+#####  boolean isEnough(number num)
 
 判断当前资金`gold_`是否够`num`的支出，仅仅是判断而不会影响自己的`gold_`
 
-##### 4. void pause()
+#####  void pause()
 
 `unschedule` `load`方法
 
-##### 5. void resume()
+#####  void resume()
 
 `schedule` `loan`方法为每秒执行一次
 
-##### 6. onload()
+#####  onload()
 
 在onload函数中初始化自己的`msgBoxControl`属性
 
-##### 7. void loan()
+#####  void loan()
 （待考虑）
 
 判断`gold_`是否小于0
@@ -391,7 +391,8 @@ gold_+=num;
 1. 如果小于0，那么设置`gold_`为`Math.floor(this.gold_ * 1.01)`
 	1. 如果`gold_`小于`-5000万`,那么①输出相应信息②停止当前音乐③加载`end`场景
 
-
+##### double getGold()
+ 
 
 
 
