@@ -19,4 +19,4 @@
 	+ loading场景
 	+ end场景
 7. [编码约定](https://github.com/xxr5566833/Game/wiki/%E7%AE%80%E5%8D%95%E7%9A%84%E7%BC%96%E7%A0%81%E7%BA%A6%E5%AE%9A)
-8. [贡献分分配规则](https://github.com/xxr5566833/Game/wiki/%E8%B4%A1%E7%8C%AE%E5%88%86%E5%88%86%E9%85%8D%E8%A7%84%E5%88%99)
+8. [贡献分分配](https://github.com/xxr5566833/Game/wiki/%E8%B4%A1%E7%8C%AE%E5%88%86%E5%88%86%E9%85%8D%E8%A7%84%E5%88%99)
