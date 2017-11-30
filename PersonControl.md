@@ -90,7 +90,7 @@ return `this.currentNum_` < `this.maxNum_`
 
 + 调用`group.develop()`
 
-###（待定）
+### （待定）
 ##### void finish()
 (这里只能想到用instanceof，因为委托开发和独立开发在功能点数完成后要做的实在差的太多了 )
 
