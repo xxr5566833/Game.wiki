@@ -30,7 +30,7 @@
 
 首先由`index`找到这个人
 
-调用Company的hire方法，
+调用PersonControl的hire方法，
 
 1. 如果返回true，那么就在自己的列表中去掉这个person
 2. false可能有信息的提示，具体再定
@@ -39,7 +39,7 @@
 
 前端传入要解雇的人的`index`
 
-调用Company的fire方法，
+调用PersonControl的fire方法，
 
 1. 如果返回true。那么就把这个person加入到自己的列表中
 

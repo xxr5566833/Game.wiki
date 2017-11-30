@@ -19,6 +19,10 @@
 
 多个项目以后有时间好好规划后再拓展
 
+##### (新增) PlatForm platforms[]
+
+目前已经解锁的开发平台
+
 
 #### functions:
 
@@ -59,3 +63,7 @@
 #####  showPersons()
 
 调用`personControl_`的`showPersons`方法返回当前所有职员信息
+
+#####  unlockPlatform(Platform platform)
+
+`this.platforms_[]`中包含`platform`

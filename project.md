@@ -1,172 +1,188 @@
-###  Project
+###  abstract Project
 
 项目类
 
 #### properties:
 
-##### 1. 需要达到的两个标准：
+##### double currentFunc_
 
-UI的优劣程度 `requireUi_`，   
-功能的优劣程度 `requireFunc_`,   
+目前功能点数
 
-（暂定）
+##### double requireFunc_
 
+目标功能点数
 
-##### 2. 目前达到的两个标准：
+##### double currentUi_
 
-目前UI的优劣程度 `currentUi_`，   
-目前功能的优劣程度 `currentFunc_`,   
+目前用户体验点数 ，为了尽可能不改变原来的代码，就用这个名字
 
+##### double requireUi_
 
-##### 3. 状态位(eState state_)
+目标UI点数
 
-一个项目目前自己有这么几种状态：
+##### double currentOriginality_
 
-1. 已产生但未被接受 对应0
-2. 被接受且尚未完成 对应1
-3. 被接受已经被完成 对应2
-4. 被接受却失败 对应3
+目前创意点数
 
-相应的枚举变量`eState`已经定义在了相应的文件中
+##### double requireOriginality_
 
-##### 4. 种类(string category_)
+目标创意点数
 
-供以后扩展，现在可以先不考虑具体逻辑
+##### double currentSafety_
 
+目前安全点数
 
-##### 5. 报酬(number reward_)
+##### double requireSafety_
 
-这个项目的酬金
+目标安全点数
 
-##### 6. deadline(number deadline_)
+##### double currentPerformance_
 
-这个项目最长几周需要完成
+目前性能点数
 
-##### 7. 所属公司(Company company_)
+##### double requirePerformance_
 
-这个项目被交给哪个公司完成
+目标性能点数
 
-##### 8. 接受时间(number receiveDay_)
+##### double currentBugs_[]
 
-现在规定时间按天为单位，所以这里需要记录下来接受时在第几天
+目前bug集合，每个bug是一个double，大小表示其严重程度
 
-##### 9. 完成时间(number finishDay_)
+##### ProjectCategory[] categories_
 
-记录下完成时在第几天，可以提供给评价公司成绩时使用，或者记录时使用
+所属类型，可能会属于多种类型
 
-（这里正在考虑要不要把公司作为一个全局单一对象，这样每个项目所属公司就是确定的，但是考虑到可扩展性，这里加了这个属性）
+##### number receiveDay_
 
-##### 10. 任务描述(string content_)
+记录这个任务开始开发于第几天
+
+##### number finishDay_
+
+完成时间
+
+##### string content_
 增加游戏趣味性的任务描述，比如这是一个“办公系统软件”等等
 
-#### Functions:
+##### string name_
 
-##### 1. void augment(string attribute, number increment)
+名字
 
-@require：attribute 属于{`"ui"`,`"func"`,`"bugnum"`}之一，表示要增加的属性的类型；increment >=0 表示增加的数值；
+##### double reward_
+酬金
 
-@modify:`this`
+#### functions:
 
-@effect：if attribute is not in {`ui`,`func`},then throw `"error attribute"+attribute`; else 在对应属性上加值
+#####  void setReward(double reward)
 
-attribute对应的属性增加相应的数值
+	this.reward_=reward;
 
-但是在实际测试时发现可能会出现增加超过相应的要求值，所以这里检测如果（以func属性为例）`this.currentFunc_ > this.requireFunc_`
-那么`this.currentFunc_ = this.requireFunc_`，即维持当前的属性最大是要求的属性
+##### double getReward()
 
-##### 2. boolean isFinished()
+返回自己的报酬
 
-根据当前的三个属性的值和目标值判断是否已经完成
+##### abstract void init()
 
-##### 3. boolean isOverdue()
+让子类来实现，子类会覆盖掉这个方法
 
-根据当前时间和项目被接受时间判断是否已经逾期
-
-##### 4. void setRequire(object require)
-@require:`require`合法
-
-@modify:`this`
-
-@effect:
-	this.requireUi_=require.ui;
-    this.requireFunc_=require.func;
-##### 5. object getRequire()
+#####  object getRequire()
 
 @effects: 返回一个`object`类型的`require`，其中：
 
-	require.func=this.requireFunc_;
-    require.ui=this.requireUi_;
+	require.func = this.requireFunc_;
+	require.ui = this.requireUi_;
+	require.originality = this.requireOriginality_;
+	require.safety = this.requireSafety_;
+	require.performance = this.requirePerformance_;
 
-##### 6. object getCurrent()
+#####  void setRequire(object require)
+
+	this.requireFunc_=require.func
+	this.requireUi_=require.ui
+	this.requireOriginality_=require.originality
+	this.requireSafety_=require.safety
+	this.requirePerformance_=require.performance
+
+
+
+#####  object getCurrent()
 
 @effects: 返回一个`object`类型的`current`，其中：
 
 	current.func=this.currentFunc_;
     current.ui=this.currentUi_;
-##### 7. object setState(object state)
-@require:`state` 合法
+	current.originality = this.currentOriginality_;
+	current.safety = this.currentSafety_;
+	current.performance = this.currentPerformance_;
+	current.bugs = this.currentBugs_;
+
+#####  void augment(string attribute, double increment)
+
+##### (这里attribute 最好用枚举变量或者一个全局的对象属性来表示，但是cocos creator对于这个设定十分不友好，目前先用string来区分)（同时为了尽可能不改代码，名字还是这个。）
 
 @modify:`this`
 
-@effect:`this.state_=state;`
+@effect：
 
-##### 8. void getState()
+case `"func"` : `this.currentFunc_` = min(`this.currentFunc_` + `increment` , `this.requireFunc_`)
 
-@effect: 返回`this.state_`
+case `"ui"`: 同上
 
-##### 9. setCategory(type)
+case `"safety"`:	因为目前没有对应的目标要求，所以这里就不用min函数
 
-设置自己的种类为type_
+case `"performance"`: 同上
 
-##### 10. getCategory()
+case `"originality"`: 同上
 
-获得自己的种类type_
+case `"bug"`: `this.bugs`包含这个`increment`元素，表示新增一个bug
 
-##### 11. setReward(reward)
 
-@require:reward 是个整数，且大于等于0
 
-@modify:`this`
+但是在实际测试时发现可能会出现增加超过相应的要求值，所以这里检测如果（以func属性为例）`this.currentFunc_ > this.requireFunc_`
+那么`this.currentFunc_ = this.requireFunc_`，即维持当前的属性最大是要求的属性
 
-@effect:
+#####  boolean isFinished()
 
-	this.reward_=reward;
+除了`this.currentBugs`以外，剩下的属性都要与它的目标属性比较一下看是否完成
 
-##### 12. getReward()
+return `this.currentFunc_` >= `this.requireFunc_` &&  `this.currentUi_` >= `this.requireUi_` && `this.currentOriginality_` >= `this.requireOriginality_` && `this.currentSafety_` >= `this.requireSafety_`  && 
+`this.currentPerformance_` >= `this.requirePerformance_` 
 
-返回自己的报酬
+##### void addCategory(ProjectCategory category)
 
-##### 13. setDeadline(deadline)
+`this.categories_` 包含 `category`
 
-设置`this.deadline_`为deadline
+##### ProjectCategory getCategoryies()
 
-##### 14. getDeadline()
+return `this.categories_`
 
-返回自己的报酬
+##### void setReceiveDay()
 
-##### 15. setReceiveDay(receiveday)
+`this.receiveDay_ = date.getDate()`
 
-设置自己的被接受日期
+##### number getReceiveDay()
 
-##### 16. getReceiveDay()
+return `this.receiveDay_`
 
-获得自己的被接受日期
+##### void setFinishDay()
 
-##### 17. setFinishDay(finishday)
+`this.finishDay_ = date.getDate()`
 
-设置自己的完成日期
-
-##### 18. getFinishDay()
+#####  number getFinishDay()
 
 返回自己的完成日期
 
-##### 19. init(object project)
+#####  string getContent()
 
-利用参数`project`初始化this的属性，`project`是存project的json列表中的一项，其中主要设置：
-`content_`,`reward_`,`deadline_`,`category_`,`name_`,`requireUi_`,`requireFunc_`,`level_`
-##### 20. getContent()
+返回任务的描述
 
+#####  void setContent(string content)
 
-##### 21. setContent(string content)
+`this.content_` = `content`
 
-set这个project的工作描述，
+##### void setName(String name)
+
+`this.name_` = `name`
+
+##### string getName()
+
+return `this.name_`

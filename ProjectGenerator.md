@@ -5,72 +5,61 @@
 
 #### properties:
 
-##### 1. Project projects_[N]
+#####  Project projects_[N]
 
-保存了上次产生的 `N` 个任务的信息，一开始是 `null`，一旦调用一次 `createProject` 后可能更新
+保存了上次产生的 `N` 个任务的信息
 
 目前暂定为3个任务
 
+##### object[] projs_
+
+是从json文件中读取出来的project的信息列表，初始化project需要用到列表中的信息
+
+##### number[] availableList_
+
+这个列表表示当前被`解锁`的project的`index_`属性的列表，具体的解锁机制简单的说就是树，子节点都完成了父节点才能解锁
+
+目前生成3个任务的机制就是：从`this.avaliableList_`中随机取三个不同index，然后生成这三个index对应的project
+
 #### functions:
+## 修改
+#####  void failProject(Project project)
 
-##### 1. void createProject()
+弹出相应提示信息即可，这里没相关设计
+## 修改
 
-首先遍历自己的 `projects_` 数组：
+##### void finishProject(Project project)
 
-1. 对于每一个 `project` ，如果是 `null` ，就需要全部重新产生，调用`this.updateAll()`。
+根据这个 `project` 返回这个任务的报酬，调用`Account.profit()`
 
-2. 如果 `projects_` 数组中都是未被接受过的，那么就不更新。
+调用	`this.updateAvailable(project.getIndex())`，表示可能有新的任务解锁
 
-3. 如果有 `project` 是已被接受且成功或者失败了，那么调用`this.updateAll()`。
+弹出相应提示信息
 
-具体的产生逻辑：根据对这个公司的评价，产生适合它的N个档次的任务，并存到自己的属性中，供UI界面显示以及之后的选择。
+##### void updateAll()
 
-（这个关系到游戏玩法的设计，具体的评价逻辑尚未确定）
+首先根据`this.availableList`的长度生成3个不同的在[0,length-1]范围内的随机数
 
+获得这三个随机数对应的`index`
 
-##### 2. void failProject(Project project)
+对每一个`index`生成对应的`project`并保存到属性`this.projects_`中
 
-设置这个`project`对应的项目的`state`为`已接受但未完成`;
+##### Project[] getProjects（）
 
-设置这个`project`对应项目的完成时间；
+返回`this.projects_`
 
-降低对这个公司的能力的评价（这里具体逻辑还没定）；
-
-
-##### 3. void finishProject(Project project)
-
-根据这个 `project` 返回这个任务的报酬，并调用公司的`profit`；
-
-同时设置这个 `project` 对应的标志位为被接受且已完成;
-
-设置这个`project`对应项目的完成时间
-
-同时会增加这个这个 `project` 对应公司的评价;
-
-##### 4. void updateAll()
-
-（待定）
-
-产生三次，
-
-每一次随机产生一个level，然后产生这个level对应的project
-
-##### 5. generateProject(level) （这个方法暂定为这样，因为游戏机制还不确定）
-根据level返回一个新的任务
-
-
-##### 6. getProjects（）
-
-返回`projects_`
-
-##### 7. pause()
+##### void pause()
 
 `this.unschedule(this.changeRequire);`
 
-##### 8. resume()
+##### void resume()
 
 `this.schedule(this.changeRequire, 2);`
 
-##### 9. changeRequire()
+##### void updateAvailable(index)
+
+根据任务的完成情况解锁
+
+##### void changeRequire()
 
 目前设置的一个随机事件，该需求导致当前`personControl`的正在做的任务的开发点数损失(目前暂定损失为原来的0.8)

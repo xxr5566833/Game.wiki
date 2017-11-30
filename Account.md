@@ -8,43 +8,38 @@
 
 表示当前的资金
 
-#####  records_	（待考虑）
+#####  string[] records_	（待考虑）
 
 表示资金流动记录
 
-#####  negFlag_ 	（待考虑）
-
-资产从正到负时设置这个标志位为`false`，从负到正就设置为`true`
-
-***
 
 #### functions:
 
 
-#####  void profit(number num， string cause)
+#####  void profit(double num， string cause)
 
 gold_+=num;
 
 同时记录下cause
+## 修改
+##### boolean enoughThenExpend(double num, string cause)
 
-(待考虑)如果当前金钱达到了最大Number的十分之一，那么为了防止溢出就把当前金钱减半。
+if `this.isEnough(num)` then `this.enpend(num, cause)` return `true`
 
-#####  boolean expend(number num,string cause )
+else return `false`
+##修改
+#####  void expend(double num,string cause )
 
-计算`gold_ - num`
+不看是否足够，直接扣除相应金钱，仅在发工资时使用这个方法
 
-（待考虑）
+令`this.gold_` = `gold_ - num`
 
-1. 如果结果小于0，就把当前`gold_`设置为`gold_ - num`，
-	1. 如果`negFlag_`是`false`那么提示相应信息，并置`negFlag_`为`true`，表示从正资产到负资产需要提示相应信息
-	
-最后返回`false`
++ `this.gold_` >= 0 return ;
++ `this.gold_` < 0 ,调用`Bank.protect()`
 
-2. 如果结果大于等于0，那么直接返回`true`
+#####  boolean isEnough(double num)
 
-#####  boolean isEnough(number num)
-
-判断当前资金`gold_`是否够`num`的支出，仅仅是判断而不会影响自己的`gold_`
+判断当前资金`gold_`是否够`num`的支出
 
 #####  void pause()
 
@@ -67,3 +62,4 @@ gold_+=num;
 	1. 如果`gold_`小于`-5000万`,那么①输出相应信息②停止当前音乐③加载`end`场景
 
 ##### double getGold()
+return `this.gold_`

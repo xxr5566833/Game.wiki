@@ -6,15 +6,24 @@
 6. 详细api规定
 	+ game场景
 		+ 后端
-			+ [Account](https://github.com/xxr5566833/Game/wiki/Account)
-			+ [Company](https://github.com/xxr5566833/Game/wiki/Company)
-			+ [Date](https://github.com/xxr5566833/Game/wiki/Date)
-			+ [Game](https://github.com/xxr5566833/Game/wiki/Game)
-			+ [Person](https://github.com/xxr5566833/Game/wiki/Person)
-			+ [PersonControl](https://github.com/xxr5566833/Game/wiki/PersonControl)
-			+ [PersonGenerator](https://github.com/xxr5566833/Game/wiki/PersonGenerator)
-			+ [ProjectGenerator](https://github.com/xxr5566833/Game/wiki/ProjectGenerator)
-			+ [Project](https://github.com/xxr5566833/Game/wiki/Project)
+			+ (company删去)
+			+ 一些需要用的数值结构(具体细节还待定)
+				+ [Function功能](https://github.com/xxr5566833/Game/wiki/Function)
+				+ [Platform平台](https://github.com/xxr5566833/Game/wiki/Platform)
+				+ [Technology技术](https://github.com/xxr5566833/Game/wiki/Technology)
+				+ [ProjectCategory产品类型](https://github.com/xxr5566833/Game/wiki/ProjectCategory)
+			+ [Account 会计](https://github.com/xxr5566833/Game/wiki/Account)
+			+ [Date 日期](https://github.com/xxr5566833/Game/wiki/Date)
+			+ [Game 游戏控制](https://github.com/xxr5566833/Game/wiki/Game)
+			+ [Person 人物](https://github.com/xxr5566833/Game/wiki/Person)
+			+ [PersonControl 人物工作管理](https://github.com/xxr5566833/Game/wiki/PersonControl)
+			+ [PersonGenerator 人物产生](https://github.com/xxr5566833/Game/wiki/PersonGenerator)
+			+ [ProjectGenerator 委托项目产生类](https://github.com/xxr5566833/Game/wiki/ProjectGenerator)
+			+ [Project 项目](https://github.com/xxr5566833/Game/wiki/Project)
+				+ [ConsignProject 委托任务](https://github.com/xxr5566833/Game/wiki/ConsignProject)
+				+ [YourOwnProject 独立开发](https://github.com/xxr5566833/Game/wiki/YourOwnProject)
+			+ [Bank 银行](https://github.com/xxr5566833/Game/wiki/Bank)
+			+ [Loan 贷款](https://github.com/xxr5566833/Game/wiki/Loan)
 		+ 前端
 	+ loading场景
 	+ end场景

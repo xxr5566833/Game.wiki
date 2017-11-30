@@ -25,13 +25,6 @@
 
 状态与这个人物表现出的动作有关
 
-#####  所属公司 company_
-（似乎根本不需要，删掉）
-
-引用，这个人所属的公司
-
-#####  正在做的任务 project_
-
 #####  雇佣金 employMoney_
 
 雇佣这个人时需要的金钱
@@ -45,28 +38,25 @@
 #####  supplicateLine 
 
 这个名字以后可能要改.. 目前暂定为被解雇时的台词
-
+##修改 删去了一些属性
 
 #### Functions:
 
 #####  getCommit(persons)
 
 根据游戏策划给的公式得到它的贡献值
+## 修改 commit -> develop
 
-#####  commit(persons)
-（暂定）
+#####  develop(persons, Project project)
 
 先通过`this.getCommit(persons) `获得自己可以做的贡献点数
 
 然后通过`project.augment()`方法增加对应的点数
 
-这里暂定`ui`和`func`这两个属性都加
+这里仅仅增加`func`功能点数
 
-#####  work(Project project)
-
-表示要开始工作了;
-
-设置当前 `project_`;
+## 修改 work->begin
+#####  begin()
 
 设置自己的工作状态为工作状态；
 
