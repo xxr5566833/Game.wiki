@@ -2,6 +2,7 @@
 2. [任务分解](https://github.com/xxr5566833/Game/wiki/%E4%BB%BB%E5%8A%A1%E5%88%86%E8%A7%A3)
 3. [功能描述](https://github.com/xxr5566833/Game/wiki/%E5%8A%9F%E8%83%BD%E6%8F%8F%E8%BF%B0)
 4. [界面框架](https://github.com/xxr5566833/Game/wiki/%E7%95%8C%E9%9D%A2%E6%A1%86%E6%9E%B6) 
+5. [游戏玩法说明书(https://github.com/xxr5566833/Game/wiki/%E6%B8%B8%E6%88%8F%E7%8E%A9%E6%B3%95%E8%AF%B4%E6%98%8E%E4%B9%A6)
 5. [api描述](https://github.com/xxr5566833/Game/wiki/api-reference)
 6. 详细api规定
 	+ game场景
