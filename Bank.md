@@ -5,41 +5,52 @@
 
 #### properties
 
-#####  double maxLoanMoney_
 
-最大贷款金额
+#####  Loan Loans_[]
 
-##### number maxLoanNum_
+所有借出的活期和定期贷款都放在这个数组里
 
-最多可以贷几笔款
+##### Number currentLoanNum_
 
-#####  double outMoney_
+当前你申请了几笔贷款（活期）
 
-借出的总金额（是这几笔贷款的原始金钱的和）
+##### Number fixedLoanNum_
 
-#####  double protectedLoanMoney_
+申请了几笔定期贷款（目前定期贷款最大数量为1）
 
-负资产保护的金额，在你第一次达到负资产时，主动帮你支付这个数值的钱，但也仅限这一次
+##### Number maxFixedLoanNum_
 
-#####  Loan loans_[]
+最大定期贷款数量（目前为1）
 
-所有贷款都放在这个数组里
+目前没有活期贷款的数量限制，仅有最大贷款额度的限制
 
-##### number currentLoanNum_
 
-当前你申请了几笔贷款
-
-***
+##### Loan 
 
 #### functions:
 
 #####loan[]	getLoans()
 
+返回自己的贷款数组供前端显示信息
+
 return `this.loans_`
 
 ##### double getMaxLoanMoney()
 
+`"GETCREDIT"`
+
+return `(double)event.detail.back / 10.0 * 10000`
+
 ##### double  getOutMoney()
+
+`sum = 0`
+
++ 遍历`this.loans_`,记每个元素为`loan`
+	+ `sum += loan.getOriginMoney()`
+
+返回 `sum`
+
+
 
 ##### double getProtectedLoanMoney()
 
@@ -47,69 +58,82 @@ return `this.loans_`
 
 ##### double getRemainLoanMoney()
 
-return `this.maxLoanNum_` - `this.outMoney_`
+`remain = this.getMaxLoanMoney()` - `this.getOutMoney()`
+
+return `remain <= 0 ? 0 : remain`
 
 ##### void increaseMaxLoanMoney()
 
+（暂定）
+
 最大贷款额度`this.maxLoanMoney_`肯定是需要随着游戏的进行而提高的，但是具体怎么提高还暂定
 
-#### void applyLoan(number money)
+##### void applyLoan(double money, boolean isfixed)
 
-在用户点击`申请`按钮后触发
+申请贷款，money，isfixed 由ui传入
 
-@require: 由UI的滑动块保证`money`满足： `money > 0 && money <= this.maxLoanMoney_`
+@require: 由UI的滑动块保证`money`满足： `money > 0 && money <= this.getRemainLoanMoney()`
 
-+ if `this.currentLoanNum_ >= this.maxLoanNum_ ` then UI提示达到了最大贷款笔数，return
++ if `isfixed && this.fixedLoanNum_ >= this.maxFixedLoanNum_ ` then 设置`event.detail.id = maxloannum` ，`"MESSAGE"`
 + else 
-	+ 设置一个利率`interest`
-	+ 设置一个截止日期`deadline`
-	+ 根据`interest`,`deadline`,`money`初始化一个贷款对象:`loan.init(money, deadline, interest)`
+	+ 设置一个利率`interest`，这里根据`isfixed ? 3%: 5%`
+	+ 设置一个截止日期`deadline` ，这里固定为 `isfixed ? 8个月: 6个月` ，需要转化为天
+	+ 根据`interest`,`deadline`,`money`初始化一个贷款对象:`loan.init(money, deadline, interest, isfixed)`
 	+ 把`loan`加入到`loans`
-	+ 调用Account的`profit`方法，`profit(money,"贷款")`
-	+ 调用UI相关，表示贷款成功
-	+ return
+	+ 如果是定期，那么`this.fixedLoanNum_ ++ `,如果是活期，那么`this.currentLoanNum_ ++`
+	+ 设置`event.detail.money `和 `event.detail.record = "贷款"` ，然后`"MONEYADD" ` 
+	+ 设置`event.detail.id = loansuccess`， `"MESSAGE"`
 
-#### void grow()
+
+##### void grow()
 
 调用`this.loans_`的每一个元素的`grow()`
 
-#### void pause()
+##### void pause()
 
 `this.unshedule(this.grow)`
 
-#### void resume()
+`this.unshedule(this.demandLoans)`
 
-`this.shedule(this.grow, 1)`
+##### void resume(double time)
 
-#### void demandLoans()
+目前利息的增加暂定为一月一次，所以这里schedule时需要 *30
 
-检查当前有没有截止时间到的贷款，如果有，那么自动扣除相应的金钱，且去掉这笔贷款的记录，如果还不起，那么GG
+`this.shedule(this.grow, time * 30)`
+
+`this.schedule(this.demandLoans, time)`
+
+##### void demandLoans()
+
+检查当前有没有截止时间到的贷款，如果有，那么自动扣除相应的金钱，且去掉这笔贷款的记录
 
 遍历`this.loans_`，假设每个元素为`loan`
 
-+ if `loan.isExpiry()`
-	+ if `loan.repay()`是false, 调用`game.gameover()`，表示GG
-	+ else 说明成功还款，并弹出提示框，并给当前`loan`元素做标记
-+ else 不做任何操作
++ if `this.isDue(loan)`
+	+ 调用`this.repay(loan, 1)`，并做记录
 
-遍历完后，把所有做了标记的`loan`元素从`this.loans`中去掉
+遍历完后，把所有做了记录的`loan`元素从`this.loans`中去掉
 
-这里之所以用标记而不是直接去掉这笔贷款，是因为如果直接去掉会影响原来数组的遍历，故先标记。当然最后`this.loans`中没有带标记的这些元素即可，具体实现自行处理
+具体实现自行处理，最后数组不再包含 成功还款的贷款 就好
 
-#### void repay(number index)
+##### boolean isDue(Loan loan)
 
-用户可以主动还款，在用户点击`还款`后，调用这个方法
+`"GETDATE"`
 
-@require: `index` >=0 && `index` < `this.loans.length`，即index是多笔贷款中的一笔贷款对应的下标
+`date = event.detail.back`
 
-调用`this.loans[index].repay()`
+return `loan.isDue(date)`
 
-+ if 返回false，那么说明当前钱不够还，弹出相应的提示信息
+##### void repay(Loan loan, boolean force)
 
-+ else 返回 true，那么说明当前钱够还，弹出相应的提示信息，并把这个`index`对应的元素从`this.loans`中去掉
+用户可以主动还款，在用户主动点击`还款`后，调用这个方法，
+其中`force`为false，表示主动还款，还款时会检查当前金钱是否足够，
+`force`为true，表示被动还款，还款时不会检查
 
-#### void protect()
-在发员工工资后达到负资产时触发这个方法，但仅限一次
+注意设置`event.detail.force`= `force`
 
-+ if `this.protectedLoanMoney` > 0，then :①`Account.gold_`= `Account.gold_` + `this.protectedLoanMoney`②`this.protectedLoanMoney ` = 0 ③弹出提示信息
-+ else 什么都不做
+`"MONEYCUT"`
+
++ if 事件返回false，那么说明当前钱不够还，`id = backfail` `"MESSAGE"`
+
++ else 事件返回 true，那么说明当前钱够还，`id = backsuccess` `"MESSAGE"`

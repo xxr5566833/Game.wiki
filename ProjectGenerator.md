@@ -13,28 +13,38 @@
 
 ##### object[] projs_
 
-是从json文件中读取出来的project的信息列表，初始化project需要用到列表中的信息
+是从json文件中读取出来的委托任务的project的信息列表，初始化project需要用到列表中的信息，具体属性规定在`ConsignProjectInfo`文件中
+
+
 
 ##### number[] availableList_
 
 这个列表表示当前被`解锁`的project的`index_`属性的列表，具体的解锁机制简单的说就是树，子节点都完成了父节点才能解锁
 
-目前生成3个任务的机制就是：从`this.avaliableList_`中随机取三个不同index，然后生成这三个index对应的project
+目前生成3个任务的机制就是：从`this.avaliableList_`中随机取三个不同下标，然后生成这三个下标对应的project
 
 #### functions:
 ## 修改
 #####  void failProject(Project project)
 
-弹出相应提示信息即可，这里没相关设计
+任务失败，降低信誉，弹出信息
+
++ 具体参数为`event.detail.change = -2`（未完成-2）, `"CREDITCHANGE"`
+
++ 设置`event.detail.id = consignprojectfail` ,`"MESSAGE"`
+
 ## 修改
 
 ##### void finishProject(Project project)
 
-根据这个 `project` 返回这个任务的报酬，调用`Account.profit()`
+任务成功，获取报酬，提高信誉，弹出信息，解锁任务
 
-调用	`this.updateAvailable(project.getIndex())`，表示可能有新的任务解锁
++ 根据这个 `project` 返回这个任务的报酬，设置`event.detail.record = "委托任务完成"`,`"MONEYADD"`
++ 具体参数为`event.detail.change = 1`（目前定为没完成一个外包加1），`"CREDITCHANGE"`
 
-弹出相应提示信息
++ 设置`event.detail.id = consignprojectfinish`,`"MESSAGE"`
+
++ 调用	`this.updateAvailable(project.getIndex())`，表示可能有新的任务解锁
 
 ##### void updateAll()
 
@@ -48,18 +58,10 @@
 
 返回`this.projects_`
 
-##### void pause()
-
-`this.unschedule(this.changeRequire);`
-
-##### void resume()
-
-`this.schedule(this.changeRequire, 2);`
+##修改
 
 ##### void updateAvailable(index)
 
-根据任务的完成情况解锁
+`index`表示刚刚完成的任务的唯一标识码，也是`this.projs`的这个任务原始信息的下标
 
-##### void changeRequire()
-
-目前设置的一个随机事件，该需求导致当前`personControl`的正在做的任务的开发点数损失(目前暂定损失为原来的0.8)
+前面的逻辑后面再补。。这里需要在`if(available){}`中把原来的this.msgBoxControl和三个console换成抛出事件逻辑，具体参数为`event.detail.id = consignprojectunlock`,`"MESSAGE"`

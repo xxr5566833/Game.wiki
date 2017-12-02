@@ -12,6 +12,9 @@
 
 表示资金流动记录
 
+##### boolean protect
+
+是否还有保护机会，初始为true，仅有一次机会，一旦保护过，就会设置为false
 
 #### functions:
 
@@ -21,45 +24,40 @@
 gold_+=num;
 
 同时记录下cause
+
 ## 修改
 ##### boolean enoughThenExpend(double num, string cause)
 
-if `this.isEnough(num)` then `this.enpend(num, cause)` return `true`
+这个方法先看是否足够，如果够了才会扣钱并返回true，如果不够那么不扣钱并返回false
+
+if `this.isEnough(num)` then `this.expend(num, cause)` return `true`
 
 else return `false`
 ##修改
 #####  void expend(double num,string cause )
 
-不看是否足够，直接扣除相应金钱，仅在发工资时使用这个方法
+不看是否足够，直接扣除相应金钱
 
 令`this.gold_` = `gold_ - num`
 
 + `this.gold_` >= 0 return ;
-+ `this.gold_` < 0 ,调用`Bank.protect()`
++ `this.gold_` < 0 ,调用`Bank.protect()`,
 
 #####  boolean isEnough(double num)
 
 判断当前资金`gold_`是否够`num`的支出
 
-#####  void pause()
-
-`unschedule` `load`方法
-
-#####  void resume()
-
-`schedule` `loan`方法为每秒执行一次
-
-#####  onload()
-
-在onload函数中初始化自己的`msgBoxControl`属性
-
-#####  void loan()
-（待考虑）
-
-判断`gold_`是否小于0
-
-1. 如果小于0，那么设置`gold_`为`Math.floor(this.gold_ * 1.01)`
-	1. 如果`gold_`小于`-5000万`,那么①输出相应信息②停止当前音乐③加载`end`场景
 
 ##### double getGold()
+
 return `this.gold_`
+
+##### void protect(double money)
+
+if `this.protect_` then 
+ 
+1. 保护金数量`num`满足 ①`num >= money`②`num % 10w = 0` ③`num`是满足①②的最小值，调用`this.profit(num,"保护")`
+2. `dispatch "PROTECT"` 
+3. `this.protect_ = false`
+
+else ` "GAMEOVER"`

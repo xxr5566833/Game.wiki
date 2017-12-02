@@ -4,31 +4,38 @@
 
 #### properties:
 
-##### double currentFunc_
+##### double currentFunction_
+
+能够满足多少人们的使用需求，简称为F
 
 目前功能点数
 
-##### double requireFunc_
+##### double requireFunction_
 
 目标功能点数
 
-##### double currentUi_
+##### double currentEntertainment_
 
-目前用户体验点数 ，为了尽可能不改变原来的代码，就用这个名字
+产品的界面、操作友好程度
 
-##### double requireUi_
 
-目标UI点数
+##### double requireEntertainment_
 
-##### double currentOriginality_
+目标点数
+
+##### double currentInnovation_
+
+功能设计的是否有创意，有独到之处，简称为I
 
 目前创意点数
 
-##### double requireOriginality_
+##### double requireInnovation_
 
 目标创意点数
 
 ##### double currentSafety_
+
+意味着在遇到攻击或者破解时有多少防护能力，公式中暂时不需要
 
 目前安全点数
 
@@ -38,15 +45,19 @@
 
 ##### double currentPerformance_
 
+软件的各个部分运行的效率，简称为P
+
 目前性能点数
 
 ##### double requirePerformance_
 
 目标性能点数
 
-##### double currentBugs_[]
+##### Number[] bugnum_
 
-目前bug集合，每个bug是一个double，大小表示其严重程度
+长度为6的数组，分别表示 低级未发现bug数，低级已发现bug数，中级未发现bug数，中级已发现bug数，高级未发现bug数，高级已发现bug数
+
+目前bug有三种严重程度
 
 ##### ProjectCategory[] categories_
 
@@ -68,17 +79,20 @@
 名字
 
 ##### double reward_
-酬金
+
+对于委托任务来说是酬金
+
+对于独立开发任务来说就是单位收益
 
 #### functions:
 
 #####  void setReward(double reward)
 
-	this.reward_=reward;
+`this.reward_=reward;`
 
 ##### double getReward()
 
-返回自己的报酬
+ return `this.reward_`
 
 ##### abstract void init()
 
@@ -86,19 +100,22 @@
 
 #####  object getRequire()
 
-@effects: 返回一个`object`类型的`require`，其中：
+(注意获取功能点数需要用get方法，因为功能点数还受到开发平台等的影响)
 
-	require.func = this.requireFunc_;
-	require.ui = this.requireUi_;
-	require.originality = this.requireOriginality_;
+返回一个`object`类型的`require`，其中：
+
+	require.function = this.requireFunction_;
+	require.entertainment = this.requireEntertainment_;
+	require.innovation = this.requireInnovation_;
 	require.safety = this.requireSafety_;
 	require.performance = this.requirePerformance_;
 
 #####  void setRequire(object require)
 
-	this.requireFunc_=require.func
-	this.requireUi_=require.ui
-	this.requireOriginality_=require.originality
+
+	this.requireFunction_=require.function
+	this.requireEntertainment_=require.entertainment
+	this.requireInnovation_=require.innovation
 	this.requireSafety_=require.safety
 	this.requirePerformance_=require.performance
 
@@ -106,45 +123,41 @@
 
 #####  object getCurrent()
 
-@effects: 返回一个`object`类型的`current`，其中：
+返回一个`object`类型的`current`，其中：
 
-	current.func=this.currentFunc_;
-    current.ui=this.currentUi_;
-	current.originality = this.currentOriginality_;
+	current.function=this.currentFunction_;
+    current.entertainment=this.currentEntertainment_;
+	current.innovation = this.currentInnovation_;
 	current.safety = this.currentSafety_;
 	current.performance = this.currentPerformance_;
-	current.bugs = this.currentBugs_;
 
-#####  void augment(string attribute, double increment)
+#####  void augment(eAttri attribute, double increment)
 
-##### (这里attribute 最好用枚举变量或者一个全局的对象属性来表示，但是cocos creator对于这个设定十分不友好，目前先用string来区分)（同时为了尽可能不改代码，名字还是这个。）
+根据`arrtribute`给相应属性增加`increment`点数
 
-@modify:`this`
+规定 ：var eAttri = cc.Enum({
+	function : 0,
+	performance : 1,
+	entertainment : 2,
+	innovative : 3,
+});
 
-@effect：
+switch(attribute)	
 
-case `"func"` : `this.currentFunc_` = min(`this.currentFunc_` + `increment` , `this.requireFunc_`)
+case `function` : `this.currentFunction_` = min(`this.currentFunction_` + `increment` , `this.requireFunction_`)
 
-case `"ui"`: 同上
+case `performance`: `this.currentFunction_` = `this.currentFunction_` + `increment` (除了功能点，其他的都没有需要达到的目标点数)
 
-case `"safety"`:	因为目前没有对应的目标要求，所以这里就不用min函数
+case `entertainment`: 同上
 
-case `"performance"`: 同上
+case `innovative`: 同上
 
-case `"originality"`: 同上
-
-case `"bug"`: `this.bugs`包含这个`increment`元素，表示新增一个bug
-
-
-
-但是在实际测试时发现可能会出现增加超过相应的要求值，所以这里检测如果（以func属性为例）`this.currentFunc_ > this.requireFunc_`
-那么`this.currentFunc_ = this.requireFunc_`，即维持当前的属性最大是要求的属性
 
 #####  boolean isFinished()
 
 除了`this.currentBugs`以外，剩下的属性都要与它的目标属性比较一下看是否完成
 
-return `this.currentFunc_` >= `this.requireFunc_` &&  `this.currentUi_` >= `this.requireUi_` && `this.currentOriginality_` >= `this.requireOriginality_` && `this.currentSafety_` >= `this.requireSafety_`  && 
+return `this.currentFunction_` >= `this.requireFunction_` &&  `this.currentEntertainment_` >= `this.requireEntertainment_` && `this.currentInnovation_` >= `this.requireInnovation_` && `this.currentSafety_` >= `this.requireSafety_`  && 
 `this.currentPerformance_` >= `this.requirePerformance_` 
 
 ##### void addCategory(ProjectCategory category)
@@ -155,21 +168,27 @@ return `this.currentFunc_` >= `this.requireFunc_` &&  `this.currentUi_` >= `this
 
 return `this.categories_`
 
-##### void setReceiveDay()
+##### void setReceiveDay(Number day)
 
-`this.receiveDay_ = date.getDate()`
+`this.receiveDay_ = day`
 
 ##### number getReceiveDay()
 
 return `this.receiveDay_`
 
-##### void setFinishDay()
+##### void setFinishDay(Number day)
 
-`this.finishDay_ = date.getDate()`
+`this.finishDay_ = day`
 
 #####  number getFinishDay()
 
 返回自己的完成日期
+
+##### number getPeriod()
+
+返回软件开发用的天数
+
+return `this.finishDay_` - `this.receiveDay_`
 
 #####  string getContent()
 
@@ -186,3 +205,33 @@ return `this.receiveDay_`
 ##### string getName()
 
 return `this.name_`
+
+##### boolean isDevelopEnough()
+
+功能点数是否达到了一定百分比，目前暂定 0.6
+
+return `(double)this.currentFunc_ / this.requireFunc_ ` >= `0.6`
+
+##### boolean isDevelopEnd()
+
+功能点数是否达到要求
+
+return `this.currentFunc_ >= this.requireFunc_`
+
+
+##### void setBug(Number highnum, Number midnum, Number lownum)
+ 
+按照 已发现：未发现 = 6:4 设置已发现bug和未发现bug数量，设置好`this.bugnum_`
+
+##### void findBug(eBug level, Number num)
+
+规定eBug = cc.Enum({
+	low : 0,
+	mid : 1,
+	high: 2,
+});
+按照level，让相应级别的未发现bug数减去num（注意最小数量为0），已发现bug数加上num
+
+##### void removeBug(eBug level ,Number num)
+
+按照level，让相应级别的已发现bug数减去num（注意最小数量为0）

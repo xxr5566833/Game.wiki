@@ -5,31 +5,46 @@
 
 #### propertites:
 
-#####  职员数组 persons_[]
+#####  Person persons_[]
 
 当前员工的数组
 
-#####  当前员工数量 currentNum_
+#####  Number currentNum_
 
 当前有多少员工，初始为0
 
-#####  当前最大员工数量 maxNum_
+#####  Number maxNum_
 
 当前最多可以有多少员工，暂时设置为5
 
-##修改 删去flag_ 新增projectGroups_
-
-#####  当前在做的 ProjectGroup[] projectGroups_
+#####  PersonGroup[] projectGroups_
 
 项目组数组，表示当前正在 开发/销售/维护的项目组
+
+
+##### double credit_
+
+信誉度，影响银行的贷款额度
 
 ##### 
 
 #### functions:
 
+##### void changeCredit(Number num)
+
+num可以为正也可以为负
+
+`this.credit_ += num;`
+
+##### Number getCredit()
+
+return `this.credit_ <= 0 ? 0 : this.credit_`
+
 #####  boolean canHire()
 
-return `this.currentNum_` < `this.maxNum_`
+看当前人员是否已满
+
+return `this.currentNum_` < `this.maxNum_` 
 
 ##修改
 
@@ -46,75 +61,65 @@ return `this.currentNum_` < `this.maxNum_`
 
 1. 如果当前已满，那么返回false
 2. 如果没满，那么：
-	1. 判断`Account.enoughThenExpend(person.getEmployMoney())`
+	1. 抛出事件`"MONEYCUT"`,force = false，判断返回值
 		1. 是`true`，那么
 			1. `currentNum_`增加1
 			3. `persons_`中包含`person`
 			4. 返回`true`
 		2. `false`，then return `false`
 	
-## 修改
+
 ##### Person fire(Number index)
 
 @require: `index`和当前`persons_`数组的其中某个`person`元素的`index_`相等
 
 遍历`persons_`，由`index`找出这个员工`person`
 
-遍历`this.projectGroups_`，每一个记为`group`，调用`group.removeDevelopPerson(person)`
+遍历`this.projectGroups_`，每一个记为`group`，调用`group.removePerson(person)`
 
-从`persons_`中去掉这个员工，`currentNum_`自减1，返回这个员工
+从`this.persons_`中去掉这个员工，`currentNum_`自减1，返回这个员工
 
-##修改
+
 #####  void begin(Project project, Persons persons)
 
-表示要开始做这个项目,初始化项目组
+表示要开始做这个项目,初始化项目组,根据ui传入的project和persons参数
 
-+ new 一个`ProjectGroup` 实例`group`
++ new 一个 ProjectGroup，记为`group`，设置`group.node = this.node`，即设置group的`node属性`为`PersonGenerator`
 + 调用`group.begin(project,persons)`
 + 让`this.projectGroups_`包含`group`
 
-## 修改
 #####  void stop(PersonGroup group)
+
 解散这个组
 
 + 调用`group.stop()`
 + 让`this.personGroups_`中不再包含`group`
 
 
-##修改
-#####  void develop()
-
-每个组都开发
-
-遍历`this.projectGroups_`，设置每一个元素是`group`
-
-+ 调用`group.develop()`
-
-### （待定）
 ##### void finish()
-(这里只能想到用instanceof，因为委托开发和独立开发在功能点数完成后要做的实在差的太多了 )
 
-检查项目是否完成，如果已完成那么解散
+检查项目是否完成，如果已完成那么解散，专门对于委托开发任务设置的
 
 遍历`this.projectGroups_`，设置每一个元素是`group`
 + 判断`group.isFinished()`
 	+ 如果是`true`，那么判断`group.isConsign()`
-		+ 如果是`ConsignProject`实例，那么将当前group打上标记（或者其他方法记录），并调用`projectGenerator.finishProject(group.getProject())`
-		+ 如果是`YourOwnProject`实例，这里逻辑还没想好
+		+ 如果是`ConsignProject`实例，那么将当前group打上标记（或者其他方法记录），并设置`event.detail.project = group.getProject()` ,`"PROJECTSUCCESS"`
 
 	+ 如果是`false`，那么判断`group.isOverdue`
-		+ 如果是`true`，那么说明一定是`ConsignProject`实例，那么直接调用`projectGenerator.failProject(group.getProject())`，并给group做标记
+		+ 如果是`true`，那么说明一定是`ConsignProject`实例，那么设置`event.detail.project = group.getProject()`,`"PROJECTFAIL"`，并给group做标记
 
 把所有做标记的`group`，调用`this.stop(group)`
 
 ##### void work()
-表示每过一段时间需要做的事情，包括开发，销售，维护，测试等等
+负责每个项目组状态的改变以及具体的工作
 
 遍历`this.projectGroups_`，设置每个元素是`group`
 
-+ 调用`group.develop()`
-+ 调用`group.finish()`
-+ 未完待续	
++ 调用`group.work()`工作
++ 调用`group.finish()`委托开发任务是否完成
++ 如果`group.isDevelopEnd()`，那么调用`this.evolve(group)`
+
+（只有开发->测试这个阶段是可以自动完成的）
 
 #####  showPersons()
 
@@ -123,28 +128,16 @@ return `this.currentNum_` < `this.maxNum_`
 
 #####  paySalary()
 
-（待定）
+`"GETDATE"`获取日期，如果是30的倍数，那么
 
-1. 如果当前日期余90不是1，那么return
-2. 如果是1，那么计算自己的员工的总工资
-	1. 如果为0，什么都不做
-	2. 如果大于0，那么调用`Account`的`expend`方法，并输出提示信息
+计算当前员工总工资，设置`event.detail.money ,event.detail.record = "付工资" 和 event.detail.force = true `,`"MONEYCUT"`
 	
-#####  onload()
-
-需要在一开始初始化时提前init两个人物出来
-
-##修改 删去isworking，目前不需要检查是否在工作状态，因为可以做多个工作
-
-
 #####  void pause()
 
-`unschedule` `this.work`方法和`paySalary`方法
+`unschedule` `this.work`, `paySalary`
 
-#####  void resume()
+#####  void resume(double time)
 
-`schedule` `this.work`方法和`paySalary`方法 ，频率为1s
+`schedule` `this.work`,`paySalary` ，频率为time
 
-#####  getProject()
 
-返回`project_`

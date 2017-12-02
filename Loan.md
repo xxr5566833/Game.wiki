@@ -24,10 +24,14 @@
 
 目前需要还款的数量
 
+##### boolean isFixed
+
+是活期还是定期，定期为true，活期为false
+
 
 #### functions
 
-#####  void init(double money, number deadline, double interest)
+#####  void init(double money, number deadline, double interest, boolean isfixed)
 
 初始化这笔贷款:
 
@@ -41,14 +45,15 @@
 
 `this.currentMoney_` = `money`
 
+`this.isFixed_` = `this.isfixed`
+
 #####  void grow()
 
 按照利率公式，更新自己的 `this.currentMoney_`
 
-#####  boolean isExpiry()
-是否到期
+#####  boolean isDue(number nowday)
 
- return `this.deadline_` + `this.initDay_` >= `当前天数日期`
+ return `this.deadline_` + `this.initDay_` <= `nowday`
 
 ##### double getOriginMoney()
 
@@ -57,13 +62,6 @@
 ##### number getInitDay()
 
 ##### double getCurrentMoney()
-
-##### bool repay()
-
-表示还这笔贷款
-
-+ if `! Account.isEnough(loan.getCurrentMoney())`，说明需要还款的金额超过了当前的资产，此时return false
-+ else 说明当前资产足够还款，那么调用`Account.expend(loan.getCurrentMoney(), "还款")` 此时 return true
 
 
 
