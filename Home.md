@@ -1,1 +1,1 @@
-Welcome to the Game wiki!
+## Beta阶段第一周
