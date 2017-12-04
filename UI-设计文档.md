@@ -42,4 +42,9 @@
 + 形状：大圆角矩形，伪 3d 阴影
 配色标准：
 + 前景背景：
-++ 浅蓝：
+    + 浅蓝面板：#79C5D5
+    ![](https://github.com/xxr5566833/Game/blob/art/color_blue.png?raw=true)
+    + 浅蓝阴影：#529DB9
+    ![](https://github.com/xxr5566833/Game/blob/art/color_blue_dark.png?raw=true)
++ 按钮：
+    + 橙色面板：
