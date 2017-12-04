@@ -19,7 +19,7 @@
 在设计文档中，我会用"事件类型字符串"代指这个事件发出操作，例如，我会用`"MONEYADD"`代指金钱增加的事件发出操作（即上面的使用方法的前三步）
 
 
-#### 目前的事件
+#### 目前可能的需要弹窗提示的事件
 
 |事件编码|事件类型|事件对应说明|事件发出节点|
 |:---:|:---:|:---:|
@@ -34,7 +34,7 @@
 |8|consignprojectunlock|委托外包任务解锁|ProjectGenerator
 
 
-
+#### 目前可能的事件
 
 |事件类型字符串|事件类型|传递参数|返回参数含义 |事件可能发出方|事件处理方|事件具体处理办法|
 |:---|:---|:---|:---|:---|:---|:---|
@@ -55,4 +55,54 @@
 
 
 
+#### 关于Event类的具体属性和方法简单规定
 
+Event是一个类也是后端逻辑结点的祖父结点，所以任何后端结点dispatch的事件，Event都是可以收到的。
+
+除非这个事件在中途就已经被处理了，比如Date，Account也是其他结点的父节点，最底层后端结点（PersonControl Bank等）的事件传到它们这里时就可以被处理了，此时可以通过调用一个stop方法，具体可以看上面的教程来停止这个事件的传递
+
+但是这里我们**统一规定都交给Event来处理**，这样做的目的有两个：
+
+1. 由Event统一处理，就不需要再规定Account Date里怎么拦截事件了
+2. Event节点的属性里有所有的后端结点，所以Event可以调用所有后端逻辑的接口，它可以处理一切后端相关的事件
+
+所以下面规定一下Event类的属性和方法：
+
+#### properties：
+
+##### cc.Node personGenerator_
+
+PersonGenerator的结点，可以通过拖拽来赋值
+
+##### cc.Node projectGenerator_
+
+
+
+##### cc.Node personControl_
+
+##### cc.Node account_
+
+##### cc.Node date_
+
+##### cc.Node personGenerator_
+
+##### cc.Node bank_
+
+
+
+#### functions:
+
+##### void onload()
+
+onload方法里，需要规定好每种事件的处理办法，具体规定格式如下：
+
+	this.node.on(事件字符串, function ( event ) {
+      //在这里面完成这个事件的具体处理办法，这里举个例子，由PersonGenerator发出的雇佣事件处理办法：
+	   	var back = this.personControl.hire(event.detail.person);
+		event.detail.back = back;
+    },this);
+
+具体怎么处理具体事件具体来做，详细的事件处理办法在上面的表格中可查
+
+
+所以Event目前就想到了处理事件这个办法，具体有什么新的功能以后再加
