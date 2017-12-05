@@ -36,15 +36,16 @@
 ### UI 设计风格标准
 1. 前景
 以 独立开发/选择平台 为例
-![](https://github.com/xxr5566833/Game/blob/art/combination.png?raw=true)
+![](https://github.com/xxr5566833/Game/blob/art/combination.png?raw=true)     
 整体风格：
 + 颜色：浅蓝+亮橙+浅灰
 + 形状：大圆角矩形，伪 3d 阴影
 配色标准：
 + 前景背景：
-    + 浅蓝面板：#79C5D5
+    + 浅蓝面板：#79C5D5   
     ![](https://github.com/xxr5566833/Game/blob/art/color_blue.png?raw=true)
-    + 浅蓝阴影：#529DB9
+    + 浅蓝阴影：#529DB9   
     ![](https://github.com/xxr5566833/Game/blob/art/color_blue_dark.png?raw=true)
-+ 按钮：
-    + 橙色面板：
++ 按钮：   
+    + 橙色面板：#F9BB32    
+    
