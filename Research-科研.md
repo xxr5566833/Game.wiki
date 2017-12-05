@@ -24,7 +24,7 @@ this.node.dispatchEvent(event);
 
 - addS1()  
 暴击时调用该函数，增加科研点
-- addS2(Science)
+- addS2(Science)  
 每周根据当前科研人员数值增加科研点，传入Person的abilityScience_
-- addS3(Function)
+- addS3(Function)  
 完成项目时根据功能点增加科研值，传入Project的requireFunction_
