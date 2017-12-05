@@ -222,6 +222,7 @@ return `this.currentFunc_ >= this.requireFunc_`
 ##### void setBug(Number highnum, Number midnum, Number lownum)
  
 按照 已发现：未发现 = 6:4 设置已发现bug和未发现bug数量，设置好`this.bugnum_`
+通过生成随机数的方式确定数量，比例大约等于6:4
 
 ##### void findBug(eBug level, Number num)
 
