@@ -47,9 +47,9 @@
     + 浅蓝阴影：#529DB9   
     ![](https://github.com/xxr5566833/Game/blob/art/color_blue_dark.png?raw=true)
 + 主要按钮（确定等文字按钮）：   
-    + 橙色面板：#F9BB32    
+    + 橙色面板：#F9BB32     
     ![](https://github.com/xxr5566833/Game/blob/art/color_orange.png?raw=true)   
-    + 橙色阴影：#F19E32
+    + 橙色阴影：#F19E32    
     ![](https://github.com/xxr5566833/Game/blob/art/color_orange_dark.png?raw=true)
 + 次要按钮（退出，取消等图形按钮）
     + 深灰色图标/阴影部分：#BCBDC0
