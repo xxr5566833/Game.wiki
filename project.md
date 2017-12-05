@@ -8,7 +8,7 @@
 
 能够满足多少人们的使用需求，简称为F
 
-目前功能点数
+当前功能点数
 
 ##### double requireFunction_
 
@@ -16,18 +16,18 @@
 
 ##### double currentEntertainment_
 
-产品的界面、操作友好程度
+当前体验点数
 
 
 ##### double requireEntertainment_
 
-目标点数
+目标体验点数
 
 ##### double currentInnovation_
 
 功能设计的是否有创意，有独到之处，简称为I
 
-目前创意点数
+当前创意点数
 
 ##### double requireInnovation_
 
