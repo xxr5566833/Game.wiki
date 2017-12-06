@@ -8,7 +8,7 @@
 
 能够满足多少人们的使用需求，简称为F
 
-目前功能点数
+当前功能点数
 
 ##### double requireFunction_
 
@@ -16,18 +16,18 @@
 
 ##### double currentEntertainment_
 
-产品的界面、操作友好程度
+当前体验点数
 
 
 ##### double requireEntertainment_
 
-目标点数
+目标体验点数
 
 ##### double currentInnovation_
 
 功能设计的是否有创意，有独到之处，简称为I
 
-目前创意点数
+当前创意点数
 
 ##### double requireInnovation_
 
@@ -222,6 +222,7 @@ return `this.currentFunc_ >= this.requireFunc_`
 ##### void setBug(Number highnum, Number midnum, Number lownum)
  
 按照 已发现：未发现 = 6:4 设置已发现bug和未发现bug数量，设置好`this.bugnum_`
+通过生成随机数的方式确定数量，比例大约等于6:4
 
 ##### void findBug(eBug level, Number num)
 
