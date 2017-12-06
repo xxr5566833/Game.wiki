@@ -3,12 +3,12 @@
 未标颜色分类的科技暂不考虑
 ### 属性：  
 S_:0, 科研点数  
-coef_: Object，保存所有受科技影响的属性的参数
-- coef_.F=1;   // 功能点 
-- coef_.P=1;   // 性能点 
-- coef_.E=1;   // 体验点 
-- coef_.I=1;   // 创新点 
-- coef_.M=1;   // 市场影响力  
+coef: Object，保存所有受科技影响的属性的参数
+- coef.F=1;   // 功能点 
+- coef.P=1;   // 性能点 
+- coef.E=1;   // 体验点 
+- coef.I=1;   // 创新点 
+- coef.M=1;   // 市场影响力  
 - coef.CP=1;  // 暴击概率   
 - coef.CR=1;  // 暴击倍率  
 - coef.EN=0;  // 员工上限  
@@ -22,7 +22,7 @@ coef_: Object，保存所有受科技影响的属性的参数
 ### 事件：  
 ```
 event = new EventCustom("UPDATACOEF",true);  
-event.detail.coef=this.coef_;  
+event.detail.coef=this.coef;  
 this.node.dispatchEvent(event);
 ```
 
