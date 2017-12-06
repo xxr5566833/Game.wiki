@@ -3,7 +3,7 @@
 3. [功能描述](https://github.com/xxr5566833/Game/wiki/%E5%8A%9F%E8%83%BD%E6%8F%8F%E8%BF%B0)
 4. [游戏玩法说明书](https://github.com/xxr5566833/Game/wiki/%E6%B8%B8%E6%88%8F%E7%8E%A9%E6%B3%95%E8%AF%B4%E6%98%8E%E4%B9%A6)
 5. [界面框架](https://github.com/xxr5566833/Game/wiki/%E7%95%8C%E9%9D%A2%E6%A1%86%E6%9E%B6) 
-6. [美术规格说明](https://github.com/xxr5566833/Game/wiki/UI-%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3)
+6. [UI设计文档](https://github.com/xxr5566833/Game/wiki/UI-%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3)
 6. [技术规格说明(原api-说明)](https://github.com/xxr5566833/Game/wiki/%E7%9B%AE%E5%BD%95)
 7. [编码约定](https://github.com/xxr5566833/Game/wiki/%E7%AE%80%E5%8D%95%E7%9A%84%E7%BC%96%E7%A0%81%E7%BA%A6%E5%AE%9A)
 8. [贡献分分配](https://github.com/xxr5566833/Game/wiki/%E8%B4%A1%E7%8C%AE%E5%88%86%E5%88%86%E9%85%8D%E8%A7%84%E5%88%99)
