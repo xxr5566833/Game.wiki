@@ -11,7 +11,6 @@ coef: Object，保存所有受科技影响的属性的参数
 - coef.M=1;   // 市场影响力  
 - coef.CP=1;  // 暴击概率   
 - coef.CR=1;  // 暴击倍率  
-- coef.EN=0;  // 员工上限  
 - coef.IN=1;  // 收入   
 - coef.OUT=1; // 支出   
 - coef.PM=1;  // 项目启动金  
