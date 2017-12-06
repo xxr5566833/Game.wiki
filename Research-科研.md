@@ -21,8 +21,13 @@ coef: Object，保存所有受科技影响的属性的参数
 
 ### 事件：  
 ```
+// 更新其余脚本里的coef属性  
 event = new EventCustom("UPDATACOEF",true);  
 event.detail.coef=this.coef;  
+this.node.dispatchEvent(event);  
+  
+// 员工上限+1
+event = new EventCustom("ADDLIMIT",true);   
 this.node.dispatchEvent(event);
 ```
 
