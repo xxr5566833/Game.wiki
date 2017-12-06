@@ -32,3 +32,40 @@
 + 成就一览
 4. 独立开发
 5. 主界面  
+
+### UI 设计风格标准
+1. 前景   
+以 独立开发/选择平台 为例
+![](https://github.com/xxr5566833/Game/blob/art/combination.png?raw=true)     
+整体风格：
++ 颜色：浅蓝+亮橙+浅灰
++ 形状：大圆角矩形，伪 3d 阴影
+配色标准：
++ 前景背景：
+    + 浅蓝面板：#79C5D5   
+    ![](https://github.com/xxr5566833/Game/blob/art/color_blue.png?raw=true)
+    + 浅蓝阴影：#529DB9   
+    ![](https://github.com/xxr5566833/Game/blob/art/color_blue_dark.png?raw=true)
++ 主要按钮（确定等文字按钮）：   
+    + 橙色面板：#F9BB32     
+    ![](https://github.com/xxr5566833/Game/blob/art/color_orange.png?raw=true)   
+    + 橙色阴影：#F19E32    
+    ![](https://github.com/xxr5566833/Game/blob/art/color_orange_dark.png?raw=true)
++ 次要按钮（退出，取消等图形按钮）
+    + 深灰色图标/阴影部分：#BCBDC0
+    + 浅灰色面板：#E7E7E8
++ 文字
+    + 白色主要文字：#FFFFFF
+    + 灰色次要文字：#E7E7E8
+2. 背景   
+待设计
+
+
+### 素材管理规范
+
+Game/art分支中，在根目录下，   
+存放 png 格式的素材，命名要求一目了然，层次用'_'表明   
+例如：    
+对于专用的素材：`独立开发_选择平台_图片框.png`   
+对于复用的素材：`前景_弹窗面板.png` / `前景_主要按钮.png`   
+制成的素材因为是纯增量开发，因此不需要参与版本管理，在art分支下直接上传即可。
