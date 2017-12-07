@@ -20,7 +20,9 @@
 
 用户基数
 
+##### double difficulty_
 
+代表的平台难度
 
 
 #### functions:

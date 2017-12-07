@@ -13,3 +13,7 @@
 ##### double budget_
 
 预算，采用这个技术所需的预算
+
+##### double difficulty_
+
+代表的技术难度

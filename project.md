@@ -84,7 +84,15 @@
 
 对于独立开发任务来说就是单位收益
 
+##### double difficulty_
+
+难度，影响开发点数的增加
+
 #### functions:
+
+##### void setDifficulty(double difficulty)
+
+`this.difficulty_` = `difficulty`
 
 #####  void setReward(double reward)
 
@@ -142,11 +150,13 @@
 	innovative : 3,
 });
 
+增加了难度控制，所以这里设置一个衰减因子`negrate= this.difficulty_ * 0.06/ (1 + this.difficulty_ * 0.06)`
+
 switch(attribute)	
 
-case `function` : `this.currentFunction_` = min(`this.currentFunction_` + `increment` , `this.requireFunction_`)
+case `function` : `this.currentFunction_` = min(`this.currentFunction_` + `increment * (1 - negrate)` , `this.requireFunction_`)
 
-case `performance`: `this.currentFunction_` = `this.currentFunction_` + `increment` (除了功能点，其他的都没有需要达到的目标点数)
+case `performance`: `this.currentFunction_` = `this.currentFunction_ * (1 - negrate)` + `increment` (除了功能点，其他的都没有需要达到的目标点数)
 
 case `entertainment`: 同上
 

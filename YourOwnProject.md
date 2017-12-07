@@ -44,31 +44,75 @@ return `false`
 
 ##### void setPlatform(Platform platform)
 
-设置自己的平台，并且预算增加
+设置自己的平台，并且预算增加,难度增加
 
-`this.platForm_` = `platform`
+1. `this.platForm_` = `platform`
 
-`this.budget_` += `platform.budget_`
+2. `this.budget_` += `platform.budget_`
+3. `this.difficulty_ += this.platform_.difficulty_`
 
+
+##### void unsetPlatform()
+
+取消自己所选的平台，撤去这个平台对project的属性的影响
+
+1. `this.budget_` -= `this.platform_.budget_`
+2. `this.difficulty_ -= this.platform_.difficulty_`
+3. `this.platform_= null`
 
 ##### void addFunction(Function func)
 
-设置自己的功能，并且需要的点数增加
+设置自己的功能，并且附加这个功能对属性的影响
 
-`this.functions_` 包含 `func`
-
-`this.requireFuncion_` += `func.function_`
+1. `this.functions_` 包含 `func`
+2. `this.requireFuncion_` += `func.function_`
+3. `this.difficulty_ += func_.difficulty_`
 
 目前就是直接加，以后有了具体机制再说
 
+##### void subFunction(Function func)
+
+撤销这个功能对自己属性的影响，并且把这个功能从功能列表中删去
+
+1. 从`this.function_`中找到和`func`同名功能`tempfunc`
+2. `this.requireFuncion_` -= `tempfunc.function_`
+3. `this.difficulty_ -= tempfunc.difficulty_`
+4. 把`tempfunc`从`this.function_`中除去
+
+##### void subAllFunction()
+
+撤销自己的所有功能，撤销所有功能对自己属性的影响
+
+1. 遍历`this.function_`，每个功能设为`function`
+	1. `this.budget_` -= `function.budget_`
+	2. `this.difficulty_ -= function.difficulty_`
+
+2. 设置自己的`this.function_`的长度为0
+
 ##### void addTech(Technology tech)
 
-设置自己的技术，并且需要的预算增加
+设置自己的技术，并且需要的预算增加，难度增加
 
-`this.techs` 包含`tech`
+1. `this.techs` 包含`tech`
 
-`this.budget_` += `tech.budget_`
+2. `this.budget_` += `tech.budget_`
 
+3. `this.difficulty_ += tech.difficulty_`
+
+##### void subTech(Technology tech)
+
+撤销`tech`对自己属性的影响，并把它从`this.techs_`中除去
+
+1. `this.budget_` -= `tech.budget_`
+2. `this.difficulty_` -= `tech.difficulty_`
+3. 从`this.techs_`中找到和`tech`的`name_`相同的元素
+4. 把这个元素从`this.techs_`中除去
+
+##### void subAllTech()
+
+撤销自己的所有技术，撤销这些技术给自己的属性的影响
+
+具体逻辑同上面的功能
 
 #####  boolean init(Platform platform, ProjectType[] types, Function[] funcs, string name, Technology[] techs)
 
@@ -86,6 +130,8 @@ return `false`
 + 遍历`techs`，使用`this.addTech()`方法，让`this.techs`包含和`techs`包含的元素相同
 
 + `this.setName(name)`
++ 根据平台，种类，功能，技术计算最后的`difficulty`
++ `this.setDifficulty(difficulty)`
 + 发出事件获取当前日期，并调用`this.setReceiveDay(day)`
 + 返回 true
 
