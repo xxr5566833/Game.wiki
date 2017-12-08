@@ -1,7 +1,7 @@
 1. [思路历程记录](https://github.com/xxr5566833/Game/wiki/record)
 2. [任务分解](https://github.com/xxr5566833/Game/wiki/%E4%BB%BB%E5%8A%A1%E5%88%86%E8%A7%A3)
 3. [功能描述](https://github.com/xxr5566833/Game/wiki/%E5%8A%9F%E8%83%BD%E6%8F%8F%E8%BF%B0)
-4. [游戏玩法说明书](https://github.com/xxr5566833/Game/wiki/%E6%B8%B8%E6%88%8F%E7%8E%A9%E6%B3%95%E8%AF%B4%E6%98%8E%E4%B9%A6)
+4. [游戏玩法说明书](https://github.com/xxr5566833/Game/wiki/%E6%B8%B8%E6%88%8F%E7%8E%A9%E6%B3%95%E7%AD%96%E5%88%92%E4%B9%A6)
 5. [界面框架](https://github.com/xxr5566833/Game/wiki/%E7%95%8C%E9%9D%A2%E6%A1%86%E6%9E%B6) 
 6. [UI设计文档](https://github.com/xxr5566833/Game/wiki/UI-%E8%AE%BE%E8%AE%A1%E6%96%87%E6%A1%A3)
 6. [技术规格说明(原api-说明)](https://github.com/xxr5566833/Game/wiki/%E7%9B%AE%E5%BD%95)

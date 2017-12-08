@@ -16,4 +16,4 @@
 
 ##### double difficulty_
 
-代表的技术难度
+代表的技术难度	

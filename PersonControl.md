@@ -40,13 +40,16 @@ num可以为正也可以为负
 
 return `this.credit_ <= 0 ? 0 : this.credit_`
 
+##### void addLimit()
+
+可雇佣最大人数加1
+
 #####  boolean canHire()
 
 看当前人员是否已满
 
 return `this.currentNum_` < `this.maxNum_` 
 
-##修改
 
 #####  boolean hire(Person person)
 

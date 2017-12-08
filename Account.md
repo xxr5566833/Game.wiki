@@ -12,9 +12,13 @@
 
 表示资金流动记录
 
-##### boolean protect
+##### boolean protect_
 
 是否还有保护机会，初始为true，仅有一次机会，一旦保护过，就会设置为false
+
+##### Object coef
+
+和收入支出有关的科技
 
 #### functions:
 
