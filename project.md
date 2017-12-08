@@ -150,8 +150,6 @@
 	innovative : 3,
 });
 
-增加了难度控制，所以这里设置一个衰减因子`negrate= this.difficulty_ * 0.06/ (1 + this.difficulty_ * 0.06)`
-
 switch(attribute)	
 
 case `function` : `this.currentFunction_` = min(`this.currentFunction_` + `increment * (1 - negrate)` , `this.requireFunction_`)

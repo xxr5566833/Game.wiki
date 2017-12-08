@@ -66,7 +66,7 @@
 
 #### Functions:
 
-#####  develop(double manager, Number n, Project project)
+##### double develop(double manager, Number n, Project project， boolean flag)
 
 表示开发工作，`manager`是项目开发组的最大管理能力最高的人的管理能力，`n`表示项目开发组的人数,`project`表示要开发的项目
 
@@ -99,6 +99,9 @@ var eAttri = cc.Enum({
 	innovative : 3,
 });
 
+只有在员工处于工作状态，且`flag`为true时才会贡献点数，这里`flag`表示是否处于开发状态
+
+最后返回增加的功能点数`F`，以便于bug减少机制的计算
 
 #####  begin()
 `this.state_ = eState.working`
