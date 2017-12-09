@@ -51,13 +51,16 @@
     ![](https://github.com/xxr5566833/Game/blob/art/color_orange.png?raw=true)   
     + 橙色阴影：#F19E32    
     ![](https://github.com/xxr5566833/Game/blob/art/color_orange_dark.png?raw=true)
++ 次主要按钮（带有选择功能的按钮，例如选择贷款的定期和活期）
+    + 黄色面板：#F5E928
+    + 黄色阴影：#CBBE23
 + 次要按钮（退出，取消等图形按钮）
     + 深灰色图标/阴影部分：#BCBDC0
     + 浅灰色面板：#E7E7E8
 + 文字
     + 白色主要文字：#FFFFFF
     + 灰色次要文字：#E7E7E8
-    + 黄色重要文字：#FFF100
+    + 黄色重要文字：#F5E928
     + 浅底深蓝色文字：#0E5B54
 2. 背景   
 待设计
