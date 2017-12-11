@@ -109,7 +109,7 @@ Link: `art/独立开发_选择平台_设计.png`
 
 4. 独立开发/选择员工
 
-![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91_%E9%80%89%E6%8B%A9%E5%91%98%E5%B7%A5_%E8%AE%BE%E8%AE%A1.png?raw=true)
+![](https://raw.githubusercontent.com/xxr5566833/Game/2f22daa3c2f4c3ce40d47953748f1523820e0f5a/%E7%94%BB%E5%9B%BE/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91_%E9%80%89%E6%8B%A9%E5%91%98%E5%B7%A5_%E8%AE%BE%E8%AE%A1.png?raw=true)
 
 与选择类型类似，凹陷下去的表示员工被选中且将要加入小组；沙漏图标后面表示的是员工剩余的体力
 
