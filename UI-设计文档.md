@@ -131,3 +131,8 @@ Link: `art/独立开发_选择平台_设计.png`
 
 注意黄色按钮的素材是：https://github.com/xxr5566833/Game/blob/art/%E9%BB%84%E8%89%B2%E6%AC%A1%E4%B8%BB%E8%A6%81%E6%8C%89%E9%92%AE_%E5%AE%BD%E7%89%88.png
 
+8. 委托开发
+
+同步风格，功能与alpha阶段类似
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E5%A7%94%E6%89%98%E5%BC%80%E5%8F%91_%E8%AE%BE%E8%AE%A1.png?raw=true)
