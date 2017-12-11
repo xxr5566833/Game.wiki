@@ -112,3 +112,22 @@ Link: `art/独立开发_选择平台_设计.png`
 ![](https://github.com/xxr5566833/Game/blob/art/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91_%E9%80%89%E6%8B%A9%E5%91%98%E5%B7%A5_%E8%AE%BE%E8%AE%A1.png?raw=true)
 
 与选择类型类似，凹陷下去的表示员工被选中且将要加入小组；沙漏图标后面表示的是员工剩余的体力
+
+5. 银行/贷款
+
+![](https://github.com/xxr5566833/Game/blob/art/%E9%93%B6%E8%A1%8C_%E8%B4%B7%E6%AC%BE_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+定期和活期按钮可以选择是定期还是活期，选择一个另外一个就会弹起。
+
+6. 银行/还款/查看贷款
+
+![](https://github.com/xxr5566833/Game/blob/art/%E9%93%B6%E8%A1%8C_%E8%BF%98%E6%AC%BE_%E6%9F%A5%E7%9C%8B%E8%B4%B7%E6%AC%BE_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+一栏按顺序是：需要还的金额（本金加利息），贷款期限和还款按钮，还款按钮跳转到 银行/还款/主动还款
+
+7. 银行/还款/主动还款
+
+![](https://github.com/xxr5566833/Game/blob/art/%E9%93%B6%E8%A1%8C_%E8%BF%98%E6%AC%BE_%E4%B8%BB%E5%8A%A8%E8%BF%98%E6%AC%BE_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+注意黄色按钮的素材是：https://github.com/xxr5566833/Game/blob/art/%E9%BB%84%E8%89%B2%E6%AC%A1%E4%B8%BB%E8%A6%81%E6%8C%89%E9%92%AE_%E5%AE%BD%E7%89%88.png
+
