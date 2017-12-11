@@ -99,6 +99,16 @@ Link: `art/独立开发_选择平台_设计.png`
 
 按钮位于滑动区域中，可以上下滑动。
 
-按钮上的齿轮后
+按钮上的齿轮后是所需的技术点数。
 
-3. 
+3. 独立开发/技术确定
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91_%E6%8A%80%E6%9C%AF%E7%A1%AE%E5%AE%9A_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+主要是文字显示，起名处需要文本框（可能需要做内容检测，比如不能是空，不能太长之类的）   
+
+4. 独立开发/选择员工
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91_%E9%80%89%E6%8B%A9%E5%91%98%E5%B7%A5_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+与选择类型类似，凹陷下去的表示员工被选中且将要加入小组
