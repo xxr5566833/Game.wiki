@@ -98,3 +98,7 @@ Link: `art/独立开发_选择平台_设计.png`
 ![](https://github.com/xxr5566833/Game/blob/art/%E5%89%8D%E6%99%AF_%E9%80%89%E9%A1%B9_%E9%80%89%E4%B8%AD.png)    
 
 按钮位于滑动区域中，可以上下滑动。
+
+按钮上的齿轮后
+
+3. 
