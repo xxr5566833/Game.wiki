@@ -142,3 +142,11 @@ Link: `art/独立开发_选择平台_设计.png`
 同步风格，功能和alpha阶段类似，显示的属性有所变动
 
 ![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E8%A7%A3%E9%9B%87%E5%91%98%E5%B7%A5_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+10. 竞标/竞标信息
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E7%AB%9E%E6%A0%87%E7%B3%BB%E7%BB%9F_%E7%AB%9E%E6%A0%87%E4%BF%A1%E6%81%AF_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+一个框框中，一行是 项目名称 类别 查看按钮
+点击查看按钮的时候显示下方功能点信息
+玩家滑动条来决定出价，出价显示在左下角部分
