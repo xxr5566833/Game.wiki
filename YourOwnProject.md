@@ -34,6 +34,12 @@
 
 影响力，仅仅和project自身属性有关，初始为0
 
+##### Number[] bugnum_
+
+长度为6的数组，分别表示 低级未发现bug数，低级已发现bug数，中级未发现bug数，中级已发现bug数，高级未发现bug数，高级已发现bug数
+
+目前bug有三种严重程度
+
 #### functions:
 
 ##### 重写 boolean isOverdue()
@@ -123,16 +129,7 @@ return `false`
 
 如果为`true`，说明支付成功，执行下面：
 
-+ `this.setPlatform(platform)`
 
-+ 遍历 `types`，使用`this.addType()`方法，让`this.types_`和`types`包含的元素相同
-+ 遍历`funcs`，使用`this.addFunction()`方法，让`this.functions`和`funcs`包含的元素相同
-+ 遍历`techs`，使用`this.addTech()`方法，让`this.techs`包含和`techs`包含的元素相同
-
-+ `this.setName(name)`
-+ 根据平台，种类，功能，技术计算最后的`difficulty`
-+ `this.setDifficulty(difficulty)`
-+ 发出事件获取当前日期，并调用`this.setReceiveDay(day)`
 + 返回 true
 
 ##### void setPublishDay(Number day)
@@ -174,3 +171,22 @@ return`this.m_`
 即公式中的t，从发布开始到现在过了多少天
 
 return `nowday - this.publishDay_`
+
+
+##### void setBug(Number highnum, Number midnum, Number lownum)
+ 
+按照 已发现：未发现 = 6:4 设置已发现bug和未发现bug数量，设置好`this.bugnum_`
+通过生成随机数的方式确定数量，比例大约等于6:4
+
+##### void findBug(eBug level, Number num)
+
+规定eBug = cc.Enum({
+	low : 0,
+	mid : 1,
+	high: 2,
+});
+按照level，让相应级别的未发现bug数减去num（注意最小数量为0），已发现bug数加上num
+
+##### void removeBug(eBug level ,Number num)
+
+按照level，让相应级别的已发现bug数减去num（注意最小数量为0）

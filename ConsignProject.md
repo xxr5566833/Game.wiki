@@ -39,13 +39,13 @@ return `this.index_`
 ##### void init(object project)
 
 利用参数`project`初始化this的属性，`project`是存project的json列表中的一项，其属性名字细节在game中有详细规定，这个方法在执行后需要满足下面的条件：
-		this.content_=project.content;
-        this.reward_=project.reward;
-        this.deadline_=project.deadline;
-        this.category_=project.category;
-        this.name_=project.name;
-        this.requireUi_=project.requireUi;
-        this.requireFunc_=project.requireFunc;
+		this.content_=project.content_;
+        this.reward_=project.reward_;
+        this.deadline_=project.deadline_;
+        this.category_=project.category_;
+        this.name_=project.name_;
+        然后执行相应的setRequire方法，把要求达到的属性给设置好this.requireEntertainment_=project.requireEntertainment_;
+        this.requireFunction_=project.requireFunction_;
         this.level_=project.level;
         this.index_ = project.index;
 

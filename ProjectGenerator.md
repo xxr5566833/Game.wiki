@@ -1,15 +1,13 @@
 ###  ProjectGenerator
 
-任务发布类
-
+委托任务发布类
 
 #### properties:
 
-#####  Project projects_[N]
+#####  Project[3] projects_
 
-保存了上次产生的 `N` 个任务的信息
+保存了上次产生的 3个任务的信息
 
-目前暂定为3个任务
 
 ##### object[] projs_
 
@@ -24,7 +22,11 @@
 目前生成3个任务的机制就是：从`this.avaliableList_`中随机取三个不同下标，然后生成这三个下标对应的project
 
 #### functions:
-## 修改
+
+##### 
+
+
+
 #####  void failProject(Project project)
 
 任务失败，降低信誉，弹出信息

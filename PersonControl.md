@@ -88,6 +88,7 @@ return `this.currentNum_` < `this.maxNum_`
 表示要开始做这个项目,初始化项目组,根据ui传入的project和persons参数
 
 + new 一个 ProjectGroup，记为`group`，设置`group.node = this.node`，即设置group的`node属性`为`PersonGenerator`
++ 同样设置`project.node`
 + 调用`group.begin(project,persons)`
 + 让`this.projectGroups_`包含`group`
 
@@ -98,31 +99,15 @@ return `this.currentNum_` < `this.maxNum_`
 + 调用`group.stop()`
 + 让`this.personGroups_`中不再包含`group`
 
-
-##### void finish()
-
-检查项目是否完成，如果已完成那么解散，专门对于委托开发任务设置的
-
-遍历`this.projectGroups_`，设置每一个元素是`group`
-+ 判断`group.isFinished()`
-	+ 如果是`true`，那么判断`group.isConsign()`
-		+ 如果是`ConsignProject`实例，那么将当前group打上标记（或者其他方法记录），并设置`event.detail.project = group.getProject()` ,`"PROJECTSUCCESS"`
-
-	+ 如果是`false`，那么判断`group.isOverdue`
-		+ 如果是`true`，那么说明一定是`ConsignProject`实例，那么设置`event.detail.project = group.getProject()`,`"PROJECTFAIL"`，并给group做标记
-
-把所有做标记的`group`，调用`this.stop(group)`
-
 ##### void work()
 负责每个项目组状态的改变以及具体的工作
 
 遍历`this.projectGroups_`，设置每个元素是`group`
 
 + 调用`group.work()`工作
-+ 调用`group.finish()`委托开发任务是否完成
-+ 如果`group.isDevelopEnd()`，那么调用`this.evolve(group)`
++ 如果`group.state_ == end`，那么这个吧这个`group`,加入到临时数组中
 
-（只有开发->测试这个阶段是可以自动完成的）
+对于每一个临时数组中的`group`，调用`this.stop(group)`
 
 #####  showPersons()
 

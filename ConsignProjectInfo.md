@@ -1,36 +1,44 @@
-### ConsignProjectInfo
+### ProjectInfo
 
-保存之前的委托开发任务的信息，是从json文件中导入的
+为了方便处理，所有类型的project的信息导入都是用一个数据结构导入
 
 #### properties:
 
 ##### double difficulty_
 
-每个委托开发任务有自己的固定的难度
+每个任务有自己的固定的难度
 
 ##### double reward_
 
-委托开发任务的报酬
+任务的报酬
 
 ##### string name_
 
-委托开发任务的名字
+任务的名字
 
 ##### Number level_
 
-委托开发任务的等级
+任务的等级
 
 ##### Number index_
 
-委托开发任务的唯一标识码
+任务的唯一标识码
 
 ##### string content_
 
-委托开发任务的内容说明
+任务的内容说明
 
-##### double requireFunction_
+##### object require_
 
-委托开发任务的目标功能点数
+require_规定为：
+
+{
+	requireFunction_ : ,
+	requireEntertainment_ : ,
+	requireInnovation_ : ,
+	requireSafety_ : ,
+	requirePerformance_ : ,
+}
 
 ##### Number[] unlockRequire_
 
@@ -38,5 +46,5 @@
 
 ##### Number deadline_
 
-委托开发任务的最迟截止周数
+任务的最迟截止周数,
 

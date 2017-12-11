@@ -30,6 +30,7 @@
 枚举定义为：
 
 var eState = cc.Enum({
+	end : -1,
 	develop :0,
 	test : 1,
 	operative : 2,
@@ -65,6 +66,7 @@ eIncomeWay = cc.Enum({
 3. 遍历`this.persons_`，令每一个员工为`person`
 	1. 调用`person.begin()`
 
+
 ##### void stop()
 
 + 遍历`this.persons_`，设每一个元素为`person`
@@ -83,15 +85,21 @@ case 开发状态:
 
 + 遍历`this.persons_`，假设每一个元素为`person`
 
-+ 调用`person.develop(manager, n, this.project_)`
++ 调用`person.develop(manager, n, this.project_, true)`
+
+接下来需要判断是否可以结束或者进入下一阶段，这里需要根据`this.project_`分类
+
++ 如果是委托开发任务，那么首先看是否完成， 如果已经完成， 那么发出`PROJECTSUCCESS`事件，并设置自己的状态为`end`，如果没有完成，那么看是否预期，如果已经逾期，那么发出`PROJECTFAIL`事件，并设置自己的状态为`end`，
++ 如果是独立开发任务，那么首先看是否已经达到完成标准，如果可以进入下一阶段，那么发出`CANTEST`事件，如果开发已经可以结束了，那么发出`TEST`事件，弹框进入下一阶段，并设置自己的状态为测试阶段
++ 如果是竞标任务
 
 case 测试状态：
 
-+ 具体减bug的逻辑还没有，所以这里待定
++ 按照游戏说明书的方式找bug
 
 case 运营状态：
 
-+ 具体bug维护机制尚没有明确
++ 按照策划书的方式找bug
 + 设置`event.detail.lastusernum = this.usernum`，然后dispatch事件`"GETUSERCHANGE"`，让`this.usernum_ = event.detail.back `，获得最新用户数
 + 根据`this.incomeWay_`:
 	+ 如果是一次性付款，那么如果用户增长即`event.detail.back - event.detail.lastusernum > 0`，那么就计算`(event.detail.back - event.detail.lastusernum ) * this.project_.getPrice()`，然后执行`"MONEYADD"`
@@ -183,5 +191,7 @@ return `this.project_.getReward()`
 `this.project_.setReward(reward)`
 
 ##### void setIncomeWay(eIncomeWay way)
+
+设定发布方式
 
 `this.incomeWay_ = way`
