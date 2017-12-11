@@ -51,12 +51,17 @@
     ![](https://github.com/xxr5566833/Game/blob/art/color_orange.png?raw=true)   
     + 橙色阴影：#F19E32    
     ![](https://github.com/xxr5566833/Game/blob/art/color_orange_dark.png?raw=true)
++ 次主要按钮（带有选择功能的按钮，例如选择贷款的定期和活期）
+    + 黄色面板：#F5E928
+    + 黄色阴影：#CBBE23
 + 次要按钮（退出，取消等图形按钮）
     + 深灰色图标/阴影部分：#BCBDC0
     + 浅灰色面板：#E7E7E8
 + 文字
     + 白色主要文字：#FFFFFF
     + 灰色次要文字：#E7E7E8
+    + 黄色重要文字：#F5E928
+    + 浅底深蓝色文字：#0E5B54
 2. 背景   
 待设计
 
@@ -69,3 +74,71 @@ Game/art分支中，在根目录下，
 对于专用的素材：`独立开发_选择平台_图片框.png`   
 对于复用的素材：`前景_弹窗面板.png` / `前景_主要按钮.png`   
 制成的素材因为是纯增量开发，因此不需要参与版本管理，在art分支下直接上传即可。
+
+### 素材使用说明：
+
+1. 独立开发/选择平台
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91_%E9%80%89%E6%8B%A9%E5%B9%B3%E5%8F%B0_%E8%AE%BE%E8%AE%A1.png?raw=true)   
+
+说明：平台选中的使用PageView，切换时更新文字显示；左上角的 “<” 可以不要。
+文字部分需要手动输入，字体是**微软雅黑**，Light或者Regular；
+按钮需要添加文字。   
+相关的素材都在art分支下可以找到
+
+Link: `art/独立开发_选择平台_设计.png`
+
+2. 独立开发/选择类型
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91_%E9%80%89%E6%8B%A9%E7%B1%BB%E5%9E%8B_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+说明：
+框中按钮是可以选择的类型。按钮可以拖动，当被选中时，保持到按下状态，再次点击弹起表示取消：  
+
+![](https://github.com/xxr5566833/Game/blob/art/%E5%89%8D%E6%99%AF_%E9%80%89%E9%A1%B9_%E9%80%89%E4%B8%AD.png)    
+
+按钮位于滑动区域中，可以上下滑动。
+
+按钮上的齿轮后是所需的技术点数。
+
+3. 独立开发/技术确定
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91_%E6%8A%80%E6%9C%AF%E7%A1%AE%E5%AE%9A_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+主要是文字显示，起名处需要文本框（可能需要做内容检测，比如不能是空，不能太长之类的）   
+
+4. 独立开发/选择员工
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91_%E9%80%89%E6%8B%A9%E5%91%98%E5%B7%A5_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+与选择类型类似，凹陷下去的表示员工被选中且将要加入小组；沙漏图标后面表示的是员工剩余的体力
+
+5. 银行/贷款
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E9%93%B6%E8%A1%8C_%E8%B4%B7%E6%AC%BE_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+定期和活期按钮可以选择是定期还是活期，选择一个另外一个就会弹起。
+
+6. 银行/还款/查看贷款
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E9%93%B6%E8%A1%8C_%E8%BF%98%E6%AC%BE_%E6%9F%A5%E7%9C%8B%E8%B4%B7%E6%AC%BE_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+一栏按顺序是：需要还的金额（本金加利息），贷款期限和还款按钮，还款按钮跳转到 银行/还款/主动还款
+
+7. 银行/还款/主动还款
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E9%93%B6%E8%A1%8C_%E8%BF%98%E6%AC%BE_%E4%B8%BB%E5%8A%A8%E8%BF%98%E6%AC%BE_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+注意黄色按钮的素材是：https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E9%BB%84%E8%89%B2%E6%AC%A1%E4%B8%BB%E8%A6%81%E6%8C%89%E9%92%AE_%E5%AE%BD%E7%89%88.png
+
+8. 委托开发
+
+同步风格，功能与alpha阶段类似
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E5%A7%94%E6%89%98%E5%BC%80%E5%8F%91_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+9. 解雇员工
+
+同步风格，功能和alpha阶段类似，显示的属性有所变动
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E8%A7%A3%E9%9B%87%E5%91%98%E5%B7%A5_%E8%AE%BE%E8%AE%A1.png?raw=true)
