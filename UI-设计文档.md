@@ -147,6 +147,12 @@ Link: `art/独立开发_选择平台_设计.png`
 
 ![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E7%AB%9E%E6%A0%87%E7%B3%BB%E7%BB%9F_%E7%AB%9E%E6%A0%87%E4%BF%A1%E6%81%AF_%E8%AE%BE%E8%AE%A1.png?raw=true)
 
-一个框框中，一行是 项目名称 类别 查看按钮
-点击查看按钮的时候显示下方功能点信息
-玩家滑动条来决定出价，出价显示在左下角部分
+一个框框中，一行是 项目名称 类别 查看按钮   
+点击查看按钮的时候显示下方功能点信息   
+玩家滑动条来决定出价，出价显示在左下角部分   
+
+11. 竞标/竞标报价
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E7%AB%9E%E6%A0%87%E7%B3%BB%E7%BB%9F_%E7%AB%9E%E6%A0%87%E6%8A%A5%E4%BB%B7_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+点击查看竞标结果后，弹出一个框（alert）显示是否竞标成功，如果竞标成功，可以考虑转移到员工分配画面
