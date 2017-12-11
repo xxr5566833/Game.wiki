@@ -136,3 +136,9 @@ Link: `art/独立开发_选择平台_设计.png`
 同步风格，功能与alpha阶段类似
 
 ![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E5%A7%94%E6%89%98%E5%BC%80%E5%8F%91_%E8%AE%BE%E8%AE%A1.png?raw=true)
+
+9. 解雇员工
+
+同步风格，功能和alpha阶段类似，显示的属性有所变动
+
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E8%A7%A3%E9%9B%87%E5%91%98%E5%B7%A5_%E8%AE%BE%E8%AE%A1.png?raw=true)
