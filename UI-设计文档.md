@@ -121,7 +121,7 @@ Link: `art/独立开发_选择平台_设计.png`
 
 6. 银行/还款/查看贷款
 
-![](https://github.com/xxr5566833/Game/blob/art/%E9%93%B6%E8%A1%8C_%E8%BF%98%E6%AC%BE_%E6%9F%A5%E7%9C%8B%E8%B4%B7%E6%AC%BE_%E8%AE%BE%E8%AE%A1.png?raw=true)
+![](https://github.com/xxr5566833/Game/blob/art/%E7%94%BB%E5%9B%BE/%E9%93%B6%E8%A1%8C_%E8%BF%98%E6%AC%BE_%E6%9F%A5%E7%9C%8B%E8%B4%B7%E6%AC%BE_%E8%AE%BE%E8%AE%A1.png?raw=true)
 
 一栏按顺序是：需要还的金额（本金加利息），贷款期限和还款按钮，还款按钮跳转到 银行/还款/主动还款
 
